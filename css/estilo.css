@@ -575,7 +575,7 @@ a.para-ficha { text-decoration-style: dotted !important; }
   #ver-nivel { min-width: 44px; padding: 0 var(--e12); }
   #ver-nivel > span { display: none; }
   /* No celular, o nível sobe de baixo, como os artigos */
-  :is(#nivel, #fontes) { position: fixed; inset: auto 0 0; width: 100%; max-height: calc(100dvh - 160px); margin: 0; padding: 0 var(--e16) calc(var(--e20) + env(safe-area-inset-bottom)); border-width: 1.5px 0 0; box-shadow: 0 60px 0 var(--branco); overscroll-behavior: contain; opacity: 1; scale: 1; translate: 0 100%; transition: translate 200ms var(--desliza), display 200ms allow-discrete, overlay 200ms allow-discrete; }
+  :is(#nivel, #fontes) { position: fixed; inset: auto 0 0; width: 100%; max-height: calc(100dvh - var(--e24) - env(safe-area-inset-top)); /* a folha cresce até quase o topo: o conteúdo cabe sem rolar */ margin: 0; padding: 0 var(--e16) calc(var(--e20) + env(safe-area-inset-bottom)); border-width: 1.5px 0 0; box-shadow: 0 60px 0 var(--branco); overscroll-behavior: contain; opacity: 1; scale: 1; translate: 0 100%; transition: translate 200ms var(--desliza), display 200ms allow-discrete, overlay 200ms allow-discrete; }
   :is(#nivel, #fontes)[open] { translate: 0 0; transition-duration: 300ms; }
   @starting-style { :is(#nivel, #fontes)[open] { opacity: 1; scale: 1; translate: 0 100%; } }
   :is(#nivel, #fontes) { scrollbar-gutter: auto; }
