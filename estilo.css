@@ -948,9 +948,9 @@ header [data-dica]::after { top: calc(100% + 8px); left: 50%; translate: -50% 0;
 
 /* Interruptor: o texto à esquerda e a chave à direita. A linha inteira é clicável */
 #ajustes .chave { display: flex; align-items: center; justify-content: space-between; gap: var(--e16); width: 100%; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 400; text-align: left; cursor: pointer; }
-#ajustes .chave::after { content: ''; flex: none; width: 36px; height: 20px; box-sizing: border-box; border: var(--borda) solid var(--discreto); border-radius: 10px;
-  background: radial-gradient(circle, var(--discreto) 0 5px, transparent 5.5px) no-repeat 3px 50% / 12px 12px; transition: background-position 180ms var(--sai), border-color 150ms ease; }
-#ajustes .chave[aria-checked="true"]::after { border-color: var(--laranja); background-image: radial-gradient(circle, var(--laranja) 0 5px, transparent 5.5px); background-position: calc(100% - 3px) 50%; }
+#ajustes .chave::after { content: ''; flex: none; width: 36px; height: 20px; box-sizing: border-box; border: var(--borda) solid var(--discreto);
+  background: linear-gradient(var(--discreto), var(--discreto)) no-repeat 3px 50% / 12px 12px; transition: background-position 180ms var(--sai), border-color 150ms ease; } /* chave reta: um quadrado que corre dentro de um retângulo */
+#ajustes .chave[aria-checked="true"]::after { border-color: var(--laranja); background-image: linear-gradient(var(--laranja), var(--laranja)); background-position: calc(100% - 3px) 50%; }
 #ajustes .chave:active::after { scale: .95; }
 #ajustes .chave:focus-visible { outline: 2px solid var(--laranja); outline-offset: 2px; }
 #ajustes .volume { width: 100%; margin: 0 0 var(--e4); }
