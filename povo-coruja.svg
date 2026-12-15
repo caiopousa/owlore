@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 1024" role="img" aria-label="Retrato de alguém do Povo-Coruja" fill="none" stroke="#231f20" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <!-- metade esquerda; a direita é o espelho dela -->
+    <g id="metade">
+      <path id="chifre" d="M390 262C386 292 357 300 357 342C360 385 400 410 440 425C465 437 479 465 486 490"/>
+      <path id="chifre-fora" d="M286 300C298 322 304 338 325 342C340 344 348 345 358 351"/>
+      <path id="chifre-dentro" d="M444 338C440 366 392 358 391 399"/>
+      <path id="chifre-baixo" d="M291 389C305 398 312 415 332 420C355 424 370 422 385 438C398 450 412 460 427 465H381C387 477 397 486 412 492C440 503 470 512 482 542C492 572 501 605 512 631"/>
+      <path id="testa" d="M457 437C482 433 484 416 512 416"/>
+      <path id="cabeca" d="M405 490C390 520 392 555 412 580C412 600 414 617 424 632C440 650 465 662 480 690C492 712 500 730 512 741"/>
+      <path id="bochecha" d="M412 580C425 592 441 599 454 614"/>
+      <path id="gola-fora" d="M411 618C380 625 345 645 345 670C345 710 400 770 450 802"/>
+      <path id="gola-dentro" d="M422 632C410 650 390 655 374 668C390 720 440 750 490 770C500 775 508 780 512 787"/>
+      <path id="ombro" d="M345 673C316 680 296 698 286 722"/>
+      <path id="olho" fill="#ff7a2e" d="M436 504C428 530 441 551 458 551C472 551 482 543 482 532C474 516 455 510 436 504Z"/>
+    </g>
+  </defs>
+  <use href="#metade" xlink:href="#metade"/>
+  <use href="#metade" xlink:href="#metade" transform="matrix(-1 0 0 1 1024 0)"/>
+</svg>

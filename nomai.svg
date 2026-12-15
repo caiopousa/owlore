@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 1024" role="img" aria-label="Retrato de um Nomai" fill="none" stroke="#231f20" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <!-- metade esquerda; a direita é o espelho dela -->
+    <g id="metade">
+      <path id="chifre" d="M480 343C462 340 455 312 440 292C427 275 412 267 396 267C352 267 333 305 331 340C329 365 337 378 326 397C313 417 285 402 282 378C277 405 290 434 321 434C348 434 360 405 366 380C371 355 374 333 390 316"/>
+      <path id="rosto" d="M335 341C340 320 355 308 373 308C398 308 414 330 416 357C417 375 400 380 401 397C402 408 407 415 401 425C390 445 370 456 347 456C358 477 375 491 400 490C427 489 443 502 445 527"/>
+      <path id="chifre-dentro" d="M369 372C380 360 395 354 414 354"/>
+      <path id="coroa" d="M460 311L482 305C488 285 500 272 512 272"/>
+      <path id="nariz" d="M422 411C465 403 490 425 490 455V479C500 481 507 486 512 492"/>
+      <path id="boca" d="M473 527C485 516 499 512 512 512"/>
+      <path id="orelha" d="M389 493C380 510 362 514 350 510C355 528 372 535 388 531C403 526 411 512 410 492"/>
+      <path id="barba-lado" d="M389 531C378 560 385 590 398 602C402 595 404 588 410 583M429 544C412 565 408 580 410 600C414 620 430 635 448 641"/>
+      <path id="pescoco" d="M411 600C415 620 406 632 392 636"/>
+      <path id="gola" d="M392 636L366 651C385 705 430 745 490 750V770M392 638C410 690 455 723 512 723"/>
+      <path id="ombro" d="M366 655C330 663 302 685 298 714"/>
+      <path id="base" d="M474 766H462V788H512V723"/>
+      <path id="olho" fill="#ff7a2e" d="M427 438C440 430 457 433 463 457C452 464 434 463 429 449Z"/>
+      <path id="olho-cantos" d="M422 439L427 438M463 457L468 457"/>
+    </g>
+  </defs>
+  <use href="#metade" xlink:href="#metade"/>
+  <use href="#metade" xlink:href="#metade" transform="matrix(-1 0 0 1 1024 0)"/>
+  <path id="barba" d="M459 564C440 585 437 605 446 625C453 645 453 660 445 674C470 676 483 660 486 640M491 568C475 595 475 620 490 640C503 660 505 680 497 699C530 690 552 665 551 630C551 612 545 600 539 589M565 564C580 582 590 605 582 625C573 645 572 660 581 674C562 677 550 668 545 655"/>
+  <path id="terceiro-olho" fill="#ff7a2e" d="M489 391C496 377 504 371 512 371C520 371 528 377 535 391C529 403 521 410 512 410C503 410 495 403 489 391Z"/>
+  <path id="terceiro-olho-cantos" d="M477 393L489 390M547 393L535 390"/>
+</svg>

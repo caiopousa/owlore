@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 1024" role="img" aria-label="Retrato de Solanum" fill="none" stroke="#231f20" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <!-- metade esquerda; a direita é o espelho dela -->
+    <g id="metade">
+      <path id="topo" d="M477 170V191L436 231L468 262L471 317"/>
+      <path id="arco-cima" d="M455 209C345 190 244 265 238 352L317 364L322 336L283 328C300 275 360 235 421 240"/>
+      <path id="arco-lado" d="M304 419L243 415C222 480 236 555 265 615H302L364 546M258 593L288 591L345 530"/>
+      <path id="arco-fora" d="M233 444H204C192 520 208 590 245 641L249 670L239 685"/>
+      <path id="mascara" d="M424 605L330 508L380 458M390 470L372 454L456 370"/>
+      <path id="voluta" d="M503 351L459 307L426 340L454 368L477 347L459 330L446 342L455 346"/>
+      <path id="coroa" d="M489 330L501 319H512"/>
+      <path id="arco-baixo" d="M402 590L342 662L338 694C370 728 410 750 455 762L465 736L490 744L472 803C410 795 350 762 310 711H286L274 720"/>
+      <path id="raio" d="M317 656L390 575"/>
+      <path id="focinho" d="M456 591L477 717H512M498 529V668L512 682V717"/>
+      <g id="olho">
+        <path fill="#ff7a2e" d="M444 458L494 508L444 558L394 508Z"/>
+        <path fill="#231f20" stroke="none" d="M444 489L463 508L444 527L425 508Z"/>
+      </g>
+    </g>
+  </defs>
+  <use href="#metade" xlink:href="#metade"/>
+  <use href="#metade" xlink:href="#metade" transform="matrix(-1 0 0 1 1024 0)"/>
+  <g id="terceiro-olho">
+        <path fill="#ff7a2e" d="M512 390L562 440L512 490L462 440Z"/>
+        <path fill="#231f20" stroke="none" d="M512 421L531 440L512 459L493 440Z"/>
+      </g>
+</svg>

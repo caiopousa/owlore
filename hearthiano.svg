@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 1024" role="img" aria-label="Retrato de um Hearthiano">
+  <defs>
+    <!-- metade esquerda; a direita é o espelho dela -->
+    <g id="metade">
+      <g fill="none" stroke="#231f20" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+        <path id="cabeca" d="M512 180C412 180 351 255 351 355C351 395 354 420 357 445C360 500 374 550 390 590C405 630 425 650 452 672C475 690 492 697 512 697"/>
+        <path id="orelha" d="M355 463C300 425 215 415 135 394C127 392 124 400 130 406C165 440 197 472 228 482L246 472L238 492C258 508 278 519 298 526L311 510L310 530C328 541 350 546 370 542"/>
+        <path id="gola-fora" d="M428 655C380 662 339 690 339 718C339 760 385 815 422 844"/>
+        <path id="gola-decote" d="M408 711C425 740 470 765 512 776"/>
+        <path id="pescoco" d="M431 655C433 680 430 700 420 714"/>
+        <path id="ombro" d="M335 719C300 727 270 750 259 779"/>
+        <path id="orelha-dentro" stroke-width="7" d="M190 432C262 443 310 455 328 475C345 495 345 515 364 524"/>
+        <path id="tempora" stroke-width="6" d="M377 353C386 395 376 405 362 437"/>
+        <path id="sobrancelha" stroke-width="6" d="M392 459C412 440 455 440 466 484"/>
+        <path id="narina" stroke-width="7" d="M486 552C494 555 499 560 500 567"/>
+        <path id="boca" stroke-width="8" d="M449 616C444 616 443 622 447 624C465 632 480 629 494 626C502 625 506 629 512 629"/>
+        <path id="labio" stroke-width="8" d="M497 649Q504 652 512 652"/>
+      </g>
+      <g id="olhos" fill="#231f20">
+        <path d="M386 494C400 470 412 464 427 464C448 464 458 482 465 507C450 518 440 522 425 522C405 522 393 512 386 494Z"/>
+        <path d="M419 559C427 545 435 541 444 541C456 541 463 550 468 561C460 572 452 576 443 576C431 576 424 569 419 559Z"/>
+      </g>
+      <g id="laranja" fill="#ff7a2e">
+        <path d="M393 494C399 482 406 476 414 473C404 487 404 502 414 515C404 511 397 504 393 494Z"/>
+        <path d="M446 481C452 488 455 496 457 503C452 506 448 508 443 510C450 500 450 490 446 481Z"/>
+        <path d="M425 559C428 554 431 552 435 550C431 557 431 563 435 569C430 567 427 564 425 559Z"/>
+        <path d="M456 551C459 554 461 558 462 561C460 564 458 566 454 568C458 562 458 557 456 551Z"/>
+      </g>
+    </g>
+  </defs>
+  <use href="#metade" xlink:href="#metade"/>
+  <use href="#metade" xlink:href="#metade" transform="matrix(-1 0 0 1 1024 0)"/>
+  <!-- a gola cruza, então as duas pontas são diferentes -->
+  <g fill="none" stroke="#231f20" stroke-width="12" stroke-linecap="round">
+    <path d="M428 676C395 682 378 698 378 716C378 760 450 818 550 834"/>
+    <path d="M596 676C629 682 646 698 646 716C646 745 600 790 541 813"/>
+  </g>
+</svg>

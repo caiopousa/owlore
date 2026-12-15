@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Última Fogueira</title>
+<meta name="description" content="Uma wiki de fã em artigos curtos e conectados, com nível de spoiler, contada por quem recebeu o sinal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Space+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/departure-mono@5.2.2/index.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cpath fill='%23ff7a2e' d='M.6-11.5L6.2-2.6L3.2 5H-3.2L-6.2-1.8Z'/%3E%3Cpath stroke='%23888' stroke-width='2' d='M-9 9.5L9 5.5M-9 5.5L9 9.5'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="estilo.css">
+<script src="i18n.js"></script>
+<script>/* o tema entra antes da primeira pintura, para a tela não piscar */
+{ let t; try { t = JSON.parse(localStorage.getItem('dossie-kiwi-wiki')).tema; } catch { /* primeira visita */ }
+document.documentElement.dataset.tema = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro'); }</script>
+</head>
+<body>
+
+<section id="abertura">
+  <canvas id="emissor" aria-hidden="true"></canvas>
+  <div class="abertura-texto">
+    <p class="marca"><svg class="logo" viewBox="-12 -12 24 24" aria-hidden="true"><g class="chama"><path d="M.6-11.5L6.2-2.6L3.2 5H-3.2L-6.2-1.8Z"/><path class="vao" d="M.2-2.2L2.4 1.6L1.3 5.2H-1.3L-2.4 1.6Z"/></g><path class="lenha" d="M-9 9.5L9 5.5M-9 5.5L9 9.5"/></svg></p>
+    <h1>A Última Fogueira</h1>
+    <p class="apoio">Alguém deixou uma história acesa.</p>
+    <p>Uma antena na Terra captou a história de um povo que não existe mais. Íris traduziu. Téo duvidou de cada linha. Este é o arquivo dos dois.</p>
+    <a class="botao principal abrir" href="#ceu"><svg class="pasta" viewBox="0 0 26 24" aria-hidden="true"><path d="M2 21V4H9L11.5 7H22V21Z"/><path class="papelzinho" d="M5.5 18V6H18.5V18Z"/><path class="frente" d="M2 21V11H22V21Z"/></svg>Abrir o arquivo</a>
+    <p class="aviso">Wiki de fã. Antes de abrir, você escolhe até onde quer saber. Íris, Téo e o sinal na Terra são invenção nossa. <button class="ver-fontes" data-fontes aria-haspopup="dialog">Sobre e fontes</button></p>
+  </div>
+</section>
+
+<div id="app" hidden>
+  <header>
+    <a class="marca" href="#inicio" aria-label="A Última Fogueira, início"><svg class="logo" viewBox="-12 -12 24 24" aria-hidden="true"><g class="chama"><path d="M.6-11.5L6.2-2.6L3.2 5H-3.2L-6.2-1.8Z"/><path class="vao" d="M.2-2.2L2.4 1.6L1.3 5.2H-1.3L-2.4 1.6Z"/></g><path class="lenha" d="M-9 9.5L9 5.5M-9 5.5L9 9.5"/></svg><span>A Última Fogueira</span></a>
+    <nav aria-label="Vistas">
+      <a data-vista="ceu" href="#ceu"><span data-texto="Céu">Céu</span></a>
+      <a data-vista="resumo" href="#resumo"><span data-texto="História">História</span></a>
+      <a data-vista="guia" href="#guia"><span data-texto="Guia">Guia</span></a>
+      <i class="moldura" aria-hidden="true"></i>
+    </nav>
+    <p id="progresso"></p>
+    <button id="ver-busca" aria-haspopup="dialog" aria-label="Buscar" aria-keyshortcuts="/ Control+K"><svg viewBox="-12 -12 24 24" aria-hidden="true"><circle cx="-2" cy="-2" r="7"/><path class="cabo" d="M3.2 3.2L10 10"/></svg><span>Buscar</span><kbd aria-hidden="true">/</kbd></button>
+    <button id="ver-ajustes" popovertarget="ajustes" aria-label="Ajustes" aria-haspopup="true" data-dica="Ajustes"><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M-9-5H9M-9 5H9"/><circle class="botao-a" cx="-3" cy="-5" r="2.6"/><circle class="botao-b" cx="4" cy="5" r="2.6"/></svg></button>
+    <div id="ajustes" popover aria-label="Ajustes">
+      <section aria-labelledby="aj-tela"><h3 id="aj-tela">Tela</h3>
+        <button class="chave" role="switch" data-troca="tema" aria-checked="false">Modo escuro</button></section>
+      <section aria-labelledby="aj-som"><h3 id="aj-som">Som</h3>
+        <button class="chave" role="switch" data-troca="som" aria-checked="false">Som ambiente</button>
+        <input type="range" class="volume" min="0" max="100" step="5" aria-label="Volume do som ambiente">
+        <button class="chave" role="switch" data-troca="sons-ui" aria-checked="false">Sons da interface</button></section>
+      <section aria-labelledby="aj-lingua"><h3 id="aj-lingua">Idioma</h3>
+        <div class="segmento" role="radiogroup" aria-labelledby="aj-lingua"><button role="radio" data-lingua="pt" lang="pt-BR">Português</button><button role="radio" data-lingua="en" lang="en">English</button></div></section>
+    </div>
+    <button id="ver-nivel" aria-haspopup="dialog"><i></i><span></span></button>
+  </header>
+
+  <main>
+    <section id="ceu" aria-label="Mapa dos artigos">
+      <canvas id="fundo" aria-hidden="true"></canvas>
+      <div id="eras" aria-hidden="true"></div>
+      <div id="estrelas"></div>
+      <button id="grifo" hidden></button>
+      <p id="reuniao" role="status"><strong></strong><span></span></p>
+      <div id="reuniao-acoes"><button id="sair">Voltar ao mapa</button></div>
+      <div id="mapa-mais"></div>
+      <div id="legenda-mapa" role="group" aria-label="Legenda">
+        <div><h3>Formas: as eras</h3><ul id="legenda-eras"></ul></div>
+        <div><h3>Artigos</h3><ul id="legenda-estados"></ul><h3>Linhas</h3><ul id="legenda-linhas"></ul></div>
+      </div>
+      <div id="zoom" role="group" aria-label="Controles do mapa">
+        <button id="rever" aria-label="Reunir todos" data-dica="Reunir todos" hidden><svg viewBox="-12 -12 24 24" aria-hidden="true"><circle r="2.5"/><path d="M0-9V-7M6.4-6.4L5-5M9 0H7M6.4 6.4L5 5M0 9V7M-6.4 6.4L-5 5M-9 0H-7M-6.4-6.4L-5-5"/></svg></button>
+        <button id="ver-legenda" data-dica="Legenda" aria-label="Legenda" aria-expanded="false" aria-controls="legenda-mapa"><svg viewBox="-12 -12 24 24" aria-hidden="true"><circle cx="-5" cy="-5" r="3.4"/><path d="M5-9L9-1.8H1Z"/><path d="M-8.5 2.5H-1.5V9.5H-8.5Z"/><path d="M2 6H9" stroke-dasharray="2.6 1.8"/></svg></button>
+        <button id="zoom-mais" data-dica="Aproximar" aria-label="Aproximar"><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M-7 0H7M0-7V7"/></svg></button>
+        <button id="zoom-menos" data-dica="Afastar" aria-label="Afastar"><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M-7 0H7"/></svg></button>
+        <button id="zoom-tudo" data-dica="Ver tudo" aria-label="Ver tudo"><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M-7-3V-7H-3M3-7H7V-3M7 3V7H3M-3 7H-7V3"/></svg></button>
+      </div>
+    </section>
+    <section id="resumo" hidden>
+      <h2>A história em 1 minuto</h2>
+      <ol id="capitulos"></ol>
+      <div id="resumo-mais"></div>
+      <p class="rodape">Projeto de fã, não oficial. <button class="ver-fontes" data-fontes aria-haspopup="dialog">Sobre e fontes</button></p>
+    </section>
+    <section id="guia" hidden>
+      <div class="guia-topo">
+        <h2>Quem é quem, e onde fica</h2>
+        <div class="ordem" role="group" aria-label="Visão do guia">
+          <button data-visao="cards"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="marcado" d="M1.5 1.5H6.5V6.5H1.5Z"/><path d="M9.5 1.5H14.5V6.5H9.5ZM1.5 9.5H6.5V14.5H1.5ZM9.5 9.5H14.5V14.5H9.5Z"/></svg><span data-texto="Cards">Cards</span></button>
+          <button data-visao="lista"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="marcado" d="M1.5 1.5H4.5V4.5H1.5Z"/><path d="M1.5 6.5H4.5V9.5H1.5ZM1.5 11.5H4.5V14.5H1.5ZM7.5 3H15M7.5 8H15M7.5 13H15"/></svg><span data-texto="Lista">Lista</span></button>
+          <i class="moldura" aria-hidden="true"></i>
+        </div>
+      </div>
+      <div id="grupos"></div>
+      <p class="rodape">Projeto de fã, não oficial. <button class="ver-fontes" data-fontes aria-haspopup="dialog">Sobre e fontes</button></p>
+    </section>
+    <dialog id="artigo" aria-labelledby="f-titulo">
+      <div class="puxador" aria-hidden="true"></div>
+      <div class="gaveta-topo">
+        <div id="trilha" role="navigation" aria-label="Caminho"><ol></ol></div>
+        <button class="botao" id="f-amplo" aria-pressed="false" aria-label="Ver em tela cheia" data-dica="Tela cheia"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="abre" d="M9 2H14V7M7 14H2V9M14 2L9.5 6.5M2 14L6.5 9.5"/><path class="fecha" d="M10 2V6H14M6 14V10H2M10 6L14 2M6 10L2 14"/></svg></button>
+        <a class="botao" id="f-fechar" href="#ceu" aria-label="Fechar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2L14 14M14 2L2 14"/></svg></a>
+      </div>
+      <div class="mesa">
+        <article class="papel">
+          <div class="papel-topo"><span class="papel-num"><i id="f-forma"></i><span id="f-num"></span></span><span id="f-era"></span></div>
+          <canvas id="f-onda" aria-hidden="true"></canvas>
+          <h2 id="f-titulo" tabindex="-1"></h2>
+          <p id="f-frase"></p>
+          <div id="f-texto"></div>
+          <section id="f-diagrama" aria-labelledby="f-diagrama-titulo" hidden><h3 id="f-diagrama-titulo"></h3><ol></ol></section>
+          <details id="f-detalhes" class="mais"><summary>Detalhes</summary><dl class="pontos"></dl></details>
+          <div id="f-lacre" hidden>
+            <p></p>
+            <button id="f-romper" class="cheio">Abrir só este</button>
+            <button id="f-mudar" class="discreto">Mudar meu nível</button>
+          </div>
+        </article>
+        <article class="cartao">
+          <p class="cartao-tipo" id="c-tipo"></p>
+          <i id="c-icone"></i>
+          <h2 id="c-nome" tabindex="-1"></h2>
+          <p id="c-original"></p>
+          <figure id="c-foto" class="foto-colada" hidden><img alt="" loading="lazy"></figure>
+          <p id="c-frase"></p>
+          <div id="c-texto"></div>
+          <dl id="c-pontos" class="pontos"></dl>
+          <p id="c-fonte" class="aviso" hidden></p>
+          <button id="c-ceu">Ver no céu</button>
+        </article>
+        <aside class="margem" aria-label="Anotações">
+          <div class="nota nota-palpite"><div class="folha">
+            <h3>Primeiro palpite</h3>
+            <p id="f-palpite"></p>
+          </div></div>
+          <div class="nota nota-conversa"><div class="folha">
+            <h3>Na margem</h3>
+            <dl id="f-margem"></dl>
+          </div></div>
+        </aside>
+        <section class="ligados">
+          <h3 id="f-rel-titulo"></h3>
+          <ul id="f-relacoes"></ul>
+          <p id="f-fechados"></p>
+        </section>
+        <section class="etiquetas">
+          <h3 id="f-fichas-titulo"></h3>
+          <ul id="f-fichas"></ul>
+        </section>
+        <section class="etiquetas teorias" hidden>
+          <h3>Teorias de fãs</h3>
+          <ul id="f-teorias"></ul>
+        </section>
+        <div class="mesa-acoes">
+          <a class="botao" id="f-anterior" href="#ceu" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8H2.5M7 3L2 8L7 13"/></svg></a>
+          <a class="botao principal" id="f-proximo" href="#ceu"><span></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg></a>
+        </div>
+      </div>
+    </dialog>
+  </main>
+
+  <footer id="controles">
+    <div class="ordem" role="group" aria-label="Ordem dos artigos">
+      <button data-ordem="chegou"><span data-texto="Como descobrimos">Como descobrimos</span></button>
+      <button data-ordem="aconteceu"><span data-texto="Como aconteceu">Como aconteceu</span></button>
+      <i class="moldura" aria-hidden="true"></i>
+    </div>
+    <div class="regua">
+      <label for="era">Mostrar até <strong id="era-nome"></strong> <span id="era-quando"></span></label>
+      <div class="trilho">
+        <div id="paradas" aria-hidden="true"></div>
+        <input type="range" id="era" min="0" max="600" step="1">
+      </div>
+    </div>
+    <button class="ver-fontes no-mapa" data-fontes aria-haspopup="dialog">Sobre e fontes</button>
+  </footer>
+</div>
+
+<dialog id="nivel" aria-labelledby="nivel-titulo">
+  <div class="puxador" aria-hidden="true"></div>
+  <div id="nivel-escolha">
+  <h2 id="nivel-titulo">Até onde você foi no jogo?</h2>
+  <p>O que passar daí não aparece no mapa, na história nem no guia. Dentro de um artigo, um trecho assim fica lacrado e só abre se você confirmar.</p>
+  <div id="niveis"></div>
+  </div>
+  <div id="nivel-confirma" hidden>
+    <h2 id="confirma-titulo" tabindex="-1"></h2>
+    <p id="confirma-texto"></p>
+    <div class="confirma-acoes">
+      <button id="confirma-sim" class="cheio"></button>
+      <button id="confirma-nao" class="discreto">Voltar</button>
+    </div>
+  </div>
+  <button id="nivel-fechar" aria-label="Fechar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5"/></svg></button>
+</dialog>
+
+<dialog id="busca" aria-label="Buscar">
+  <div class="b-caixa">
+    <div class="b-topo">
+      <svg viewBox="-12 -12 24 24" aria-hidden="true"><circle cx="-2" cy="-2" r="7"/><path class="cabo" d="M3.2 3.2L10 10"/></svg>
+      <input id="b-campo" type="text" placeholder="Buscar na wiki" aria-label="Buscar na wiki" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="b-lista" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+      <button id="b-limpar" class="discreto" hidden>Limpar</button>
+      <button id="b-fechar" aria-label="Fechar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5"/></svg></button>
+    </div>
+    <div id="b-filtros" role="group" aria-label="Filtrar por tipo"></div>
+    <div class="b-corpo">
+      <div id="b-rolar">
+        <p id="b-aviso" hidden></p>
+        <ul id="b-lista" role="listbox" aria-label="Resultados"></ul>
+        <div id="b-mais"></div>
+      </div>
+      <aside id="b-lado" aria-label="Relacionados" hidden>
+        <div class="b-ficha"><i></i><small class="b-rotulo"></small><strong></strong><p></p></div>
+        <h3 id="b-rel-titulo">Relacionados<em> a <span></span></em></h3>
+        <ul id="b-rel"></ul>
+      </aside>
+    </div>
+    <p id="b-status" role="status"></p>
+    <p class="b-teclas" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> escolher <kbd>Enter</kbd> abrir <kbd>Esc</kbd> fechar</p>
+  </div>
+</dialog>
+
+<dialog id="fontes" aria-labelledby="fontes-titulo">
+  <div class="puxador" aria-hidden="true"></div>
+  <div class="fontes-topo">
+    <h2 id="fontes-titulo" tabindex="-1">Sobre e fontes</h2>
+    <p>Projeto de fã, sem vínculo com quem criou ou publicou Outer Wilds. O jogo, os nomes e a história pertencem aos seus donos. Tudo começou com anotações à mão, que resumiam o jogo em três palavras: curiosidade, fascínio e medo.</p>
+  </div>
+  <section class="fonte">
+    <h3><span class="num">1</span> Fatos</h3>
+    <p>Vêm da <a href="https://outerwilds.fandom.com" target="_blank" rel="noopener">Outer Wilds Wiki</a>, escrita por fãs em <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.pt-br" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Aqui viram resumos com palavras nossas.</p>
+    <p class="aviso-fonte">Páginas em inglês, sem filtro de spoiler.</p>
+    <ul id="fontes-wiki" class="links"></ul>
+  </section>
+  <section class="fonte" id="fontes-reddit-bloco">
+    <h3><span class="num">2</span> Conversas no Reddit</h3>
+    <p>Resumos de fãs, para comparar e ler mais. Se discordam da wiki, vale a wiki.</p>
+    <ul id="fontes-reddit" class="links"></ul>
+    <p id="fontes-conversas" class="aviso-fonte"></p>
+  </section>
+  <section class="fonte invencao">
+    <h3><span class="num">3</span> Invenção e leitura nossa</h3>
+    <p>Íris, Téo, os palpites e o sinal na Terra foram inventados. Alguns porquês são interpretação do que o jogo mostra.</p>
+    <p class="aviso-fonte">Imagens: Outer Wilds, Mobius Digital. Usadas só para ilustrar as fichas.</p>
+  </section>
+  <p class="data">Atualizado em <span id="fontes-data"></span></p>
+  <button id="fontes-fechar" aria-label="Fechar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5"/></svg></button>
+</dialog>
+
+<script src="dados.js"></script>
+<script>/* em inglês, entram os textos traduzidos no lugar dos originais */ document.write(LINGUA === 'en' ? '<script src="dados-en.js"><\/script><script src="textos-en.js"><\/script>' : '<script src="textos.js"><\/script>'); traduzirPagina();</script>
+<script src="app.js"></script>
+<script src="busca.js"></script>
+<script src="som.js"></script>
+</body>
+</html>
