@@ -257,7 +257,7 @@ footer { display: flex; align-items: center; gap: var(--e12) var(--e32); padding
 .estrela.futura { opacity: .14; }
 
 /* Nível de spoiler: barras de sinal, do mais fraco ao mais forte */
-.barras { display: block; width: 24px; height: 20px; flex: none; fill: var(--linha); stroke: none; } /* só as barras: vazias em cinza, cheias em laranja, sem contorno */
+.barras { display: block; width: 32px; height: 9px; flex: none; fill: var(--linha); stroke: none; } /* losangos: vazios em cinza, cheios em laranja, sem contorno */
 .barras .cheia { fill: var(--laranja); }
 #ver-nivel > span { display: grid; text-align: left; }
 #ver-nivel > span > span { grid-area: 1 / 1; visibility: hidden; }

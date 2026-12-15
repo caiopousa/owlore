@@ -67,7 +67,7 @@ const passoAtual = () => Math.max(0, mapa.findLastIndex((e) => e.n <= estado.era
 const haMais = () => { const b = el('button', { className: 'ha-mais', innerHTML: CADEADO }, t('Ainda há mais para descobrir aqui')); b.onclick = () => perguntarNivel(); return b; };
 const nomeEra = (e) => (eraVisivel(e) ? e.name : t('Era lacrada'));
 const titulo = (d) => (visivel(d) ? d.title : t('Lacrado'));
-const barras = (n) => `<svg class="barras" viewBox="0 0 24 20" aria-hidden="true">${NIVEIS.map((_, i) => `<rect class="${i <= n ? 'cheia' : ''}" x="${i * 6 + 1}" y="${14 - i * 4}" width="4" height="${5 + i * 4}"/>`).join('')}</svg>`;
+const barras = (n) => `<svg class="barras" viewBox="0 6.8 24 6.4" aria-hidden="true">${NIVEIS.map((_, i) => `<path class="${i <= n ? 'cheia' : ''}" d="M${i * 6 + 3} 7.2L${i * 6 + 5.8} 10L${i * 6 + 3} 12.8L${i * 6 + .2} 10Z"/>`).join('')}</svg>`; // nível de spoiler: quatro losangos em fila, acesos em laranja até o nível
 const separar = (t) => { const m = t.match(/^\{(\d)\}/); return m ? [+m[1], t.slice(3)] : [0, t]; };
 function tarja(n, aoAbrir) {
   const b = nomear(el('button', { className: 'tarja' }), el('span', { textContent: t('Lacrado. Nível: {0}. Toque para ler.', NIVEIS[n][0]) }));
