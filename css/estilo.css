@@ -947,8 +947,8 @@ header [data-dica]::after { top: calc(100% + 8px); left: 50%; translate: -50% 0;
 #ajustes h3 { margin: 0 0 var(--e4); font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--suave); }
 
 /* Interruptor: o texto à esquerda e a chave à direita. A linha inteira é clicável */
-#ajustes .chave { display: flex; align-items: center; justify-content: space-between; gap: var(--e16); width: 100%; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 400; text-align: left; cursor: pointer; }
-#ajustes .chave::after { content: ''; flex: none; width: 36px; height: 20px; box-sizing: border-box; border: var(--borda) solid var(--discreto);
+#ajustes .chave { display: flex; align-items: center; gap: var(--e12); width: 100%; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 400; text-align: left; cursor: pointer; }
+#ajustes .chave::after { content: ''; flex: none; margin-left: auto; width: 36px; height: 20px; box-sizing: border-box; border: var(--borda) solid var(--discreto);
   background: linear-gradient(var(--discreto), var(--discreto)) no-repeat 3px 50% / 12px 12px; transition: background-position 180ms var(--sai), border-color 150ms ease; } /* chave reta: um quadrado que corre dentro de um retângulo */
 #ajustes .chave[aria-checked="true"]::after { border-color: var(--laranja); background-image: linear-gradient(var(--laranja), var(--laranja)); background-position: calc(100% - 3px) 50%; }
 #ajustes .chave:active::after { scale: .95; }
@@ -968,3 +968,9 @@ header [data-dica]::after { top: calc(100% + 8px); left: 50%; translate: -50% 0;
   #abertura { align-items: flex-start; padding-top: var(--e48); padding-bottom: calc(88vw + var(--e16)); }
   #abertura > :not(#emissor) { position: relative; }
 }
+
+/* Ajustes: um ícone antes de cada opção, no mesmo traço dos ícones do topo. O idioma não tem chave, então o título dele vira a linha com ícone */
+#ajustes :is(.chave, .rotulo) svg { flex: none; width: 20px; height: 20px; overflow: visible; fill: none; stroke: currentColor; stroke-width: calc(1.7px * var(--fino)); stroke-linejoin: miter; }
+#ajustes :is(.chave, .rotulo) .detalhe { stroke: var(--laranja); }
+#ajustes h3.rotulo { display: flex; align-items: center; gap: var(--e12); min-height: 44px; margin: 0; font-size: inherit; line-height: inherit; font-weight: 400; letter-spacing: normal; text-transform: none; color: inherit; }
+#ajustes .rotulo + .segmento { margin: 0 0 var(--e8); }

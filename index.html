@@ -46,12 +46,12 @@ document.documentElement.dataset.tema = t || (matchMedia('(prefers-color-scheme:
     <button id="ver-ajustes" popovertarget="ajustes" aria-label="Ajustes" aria-haspopup="true" data-dica="Ajustes"><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M-9-5H9M-9 5H9"/><circle class="botao-a" cx="-3" cy="-5" r="2.6"/><circle class="botao-b" cx="4" cy="5" r="2.6"/></svg></button>
     <div id="ajustes" popover aria-label="Ajustes">
       <section aria-labelledby="aj-tela"><h3 id="aj-tela">Tela</h3>
-        <button class="chave" role="switch" data-troca="tema" aria-checked="false">Modo escuro</button></section>
+        <button class="chave" role="switch" data-troca="tema" aria-checked="false"><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M2-9.5A8.5 8.5 0 1 0 9.5 2A6.5 6.5 0 0 1 2-9.5Z"/></svg>Modo escuro</button></section>
       <section aria-labelledby="aj-som"><h3 id="aj-som">Som</h3>
-        <button class="chave" role="switch" data-troca="som" aria-checked="false">Som ambiente</button>
+        <button class="chave" role="switch" data-troca="som" aria-checked="false"><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M-9-3.5H-5.5L0-8V8L-5.5 3.5H-9Z"/><path class="detalhe" d="M3.5-3.5Q6 0 3.5 3.5M6.5-6.5Q11 0 6.5 6.5"/></svg>Som ambiente</button>
         <input type="range" class="volume" min="0" max="100" step="5" aria-label="Volume do som ambiente">
-        <button class="chave" role="switch" data-troca="sons-ui" aria-checked="false">Sons da interface</button></section>
-      <section aria-labelledby="aj-lingua"><h3 id="aj-lingua">Idioma</h3>
+        <button class="chave" role="switch" data-troca="sons-ui" aria-checked="false"><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M-3-3L9 1.5L3.5 3.5L1.5 9Z"/><path class="detalhe" d="M-3-9.5V-7M-9.5-3H-7M-7.6-7.6L-5.8-5.8"/></svg>Sons da interface</button></section>
+      <section aria-labelledby="aj-lingua"><h3 id="aj-lingua" class="rotulo"><svg viewBox="-12 -12 24 24" aria-hidden="true"><circle r="9"/><path class="detalhe" d="M-9 0H9"/><ellipse rx="4" ry="9"/></svg>Idioma</h3>
         <div class="segmento" role="radiogroup" aria-labelledby="aj-lingua"><button role="radio" data-lingua="pt" lang="pt-BR">Português</button><button role="radio" data-lingua="en" lang="en">English</button></div></section>
     </div>
     <button id="ver-nivel" aria-haspopup="dialog"><i></i><span></span></button>
