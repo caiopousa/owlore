@@ -68,10 +68,10 @@ button, .botao { min-height: 44px; padding: 0 var(--e16); border: var(--borda) s
 .botao.principal { border: 2px solid var(--laranja); font-weight: 700; }
 :focus-visible { outline: 3px solid var(--laranja-texto); outline-offset: 3px; }
 .marca { display: flex; align-items: center; gap: var(--e12); font-size: var(--t-destaque); font-weight: 700; }
-.logo { width: 30px; height: 30px; overflow: visible; fill: var(--laranja); }
-.logo .vao { fill: var(--branco); }
-.logo .lenha { fill: none; stroke: var(--preto); stroke-width: calc(1.6px * var(--fino)); }
-.logo .chama { transform-origin: 0 5px; }
+.logo { width: 30px; height: 30px; overflow: visible; fill: none; }
+.logo .lenha { fill: none; stroke: var(--preto); stroke-width: calc(1.1px * var(--fino)); }
+.logo-roda .lenha { stroke-width: calc(.75px * var(--fino)); } /* desenho maior: na tela, o mesmo traço dos ícones */
+.logo .chama { fill: var(--laranja); transform-origin: 0 4px; } /* a fogueira: um triângulo sobre o X da lenha */
 @keyframes arder { 0%, 100% { transform: none; } 25% { transform: skewX(-7deg) scaleY(1.1); } 50% { transform: skewX(4deg) scaleY(.94); } 75% { transform: skewX(8deg) scaleY(1.07); } }
 .forma { display: block; width: 100%; height: 100%; overflow: visible; fill: var(--branco); stroke: var(--preto); stroke-width: calc(var(--traco) * var(--fino)); stroke-linejoin: miter; }
 .forma .miolo { fill: var(--laranja); stroke: none; opacity: 0; transform: scale(.4); transition: opacity 200ms ease, transform 260ms var(--sai); }
@@ -83,7 +83,16 @@ button, .botao { min-height: 44px; padding: 0 var(--e16); border: var(--borda) s
 .abertura-texto { position: relative; max-width: 540px; display: grid; gap: var(--e24); justify-items: start; }
 .abertura-texto h1 { font-size: var(--t-capa); line-height: 1.03; letter-spacing: -.03em; text-wrap: balance; }
 .abertura-texto > p.apoio:not(.marca, .aviso) { margin-top: calc(-1 * var(--e8)); font-size: var(--t-destaque); font-weight: 700; line-height: var(--a-destaque); text-wrap: balance; }
-.abertura-texto .marca .logo { width: 44px; height: 44px; }
+.abertura-texto .marca .logo { width: 96px; height: 96px; margin: 0 0 0 calc(-1 * var(--e4)); }
+/* Logo da abertura: sete círculos, um para cada lugar em volta do fogo no final, surgem vazados e depois se preenchem, um a um. Uma vez só, sem travar nada. No topo e na aba fica só a fogueira */
+.roda circle { transform-box: fill-box; transform-origin: center; stroke-width: calc(1.1px * var(--fino)); }
+.roda .contorno { fill: none; stroke: var(--preto); animation: surgir 220ms var(--sai) calc(200ms + var(--i) * 40ms) backwards; }
+.roda .cheio { fill: var(--laranja); stroke: var(--laranja); animation: encher 260ms var(--sai) calc(700ms + var(--i) * 70ms) backwards; }
+@keyframes surgir { from { opacity: 0; transform: scale(.9); } }
+@keyframes encher { from { opacity: 0; transform: scale(.4); } }
+.logo-roda .brasa { fill: none; stroke: var(--laranja); stroke-width: calc(.75px * var(--fino)); }
+.logo-roda .chama { transform-box: fill-box; transform-origin: 50% 67%; animation: encher 300ms var(--sai) 1300ms backwards; } /* o fogo começa em contorno e acende por último, quando a roda está completa */
+.teclado :is(.roda circle, .logo-roda .chama) { animation: none; }
 .abertura-texto > p:not(.marca, .aviso) { font-size: var(--t-texto); max-width: 46ch; }
 dl { display: flex; flex-wrap: wrap; gap: var(--e12) var(--e32); }
 dt { font-size: var(--t-apoio); line-height: var(--a-apoio); color: var(--suave); }
