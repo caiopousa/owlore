@@ -302,8 +302,8 @@ html:lang(en) #fontes a[target="_blank"]::after { content: '' / ' (opens in a ne
 /* Uma ação cheia por folha. As outras recuam: link na folha, texto no rodapé */
 button.cheio.cheio { color: var(--sobre-laranja); min-height: 48px; padding: 0 var(--e24); border-color: var(--laranja); background: var(--laranja); font-weight: 700; }
 button.discreto.discreto { padding: 0; border: 0; background: none; }
-:is(#f-fechar, #f-amplo) { flex: none; justify-content: center; width: 44px; margin-right: var(--e8); padding: 0; border-color: transparent; }
-:is(#f-fechar, #f-amplo) svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: calc(1.8px * var(--fino)); }
+:is(#f-fechar, #f-amplo, #f-enviar) { flex: none; justify-content: center; width: 44px; margin-right: var(--e8); padding: 0; border-color: transparent; }
+:is(#f-fechar, #f-amplo, #f-enviar) svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: calc(1.8px * var(--fino)); }
 .lacrado #f-proximo { border-color: transparent; font-weight: 400; }
 #f-lacre p { flex-basis: 100%; margin-bottom: var(--e8); font-size: var(--t-texto); line-height: var(--a-texto); }
 .lacrado .papel h2 { margin-top: var(--e24); }
@@ -786,7 +786,7 @@ header [data-dica]::after { top: calc(100% + 8px); left: 50%; translate: -50% 0;
 #b-rel { display: flex; flex-wrap: wrap; gap: var(--e8); margin-top: var(--e8); }
 #b-rel a { display: flex; align-items: center; gap: var(--e8); min-height: 44px; padding: var(--e8) var(--e12); border: var(--borda) solid var(--linha); font-size: var(--t-apoio); line-height: var(--a-apoio); text-decoration: none; transition: border-color 150ms ease, background-color 150ms ease, transform 160ms var(--sai); }
 #b-rel a:active { transform: scale(.97); background: var(--realce); }
-#b-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#b-status, #f-aviso { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .b-teclas { display: flex; align-items: center; gap: var(--e4); padding: var(--e8) var(--e24); border-top: 1px solid var(--linha); font-size: var(--t-apoio); line-height: var(--a-apoio); color: var(--suave); }
 .b-teclas kbd:not(:first-child, kbd + kbd) { margin-left: var(--e16); }
 @media (hover: hover) and (pointer: fine) {
@@ -899,7 +899,7 @@ header [data-dica]::after { top: calc(100% + 8px); left: 50%; translate: -50% 0;
   #artigo.amplo .gaveta-topo { max-width: none; }
 }
 @media (max-width: 760px) { #f-amplo { display: none; } }
-#f-amplo { margin-right: 0; }
+:is(#f-amplo, #f-enviar) { margin-right: 0; }
 
 /* Foto colada (lugares): uma foto com moldura de papel, meio torta, presa com fita no alto. Só dentro da ficha */
 .foto-colada { position: relative; grid-column: 1 / -1; width: min(100%, 440px); margin: var(--e24) auto var(--e16); padding: var(--e8) var(--e8) var(--e24); background: var(--papel); box-shadow: var(--sombra); rotate: -1.5deg; }
@@ -975,3 +975,33 @@ header [data-dica]::after { top: calc(100% + 8px); left: 50%; translate: -50% 0;
 #ajustes :is(.chave, .rotulo) .detalhe { stroke: var(--laranja); }
 #ajustes h3.rotulo { display: flex; align-items: center; gap: var(--e12); min-height: 44px; margin: 0; font-size: inherit; line-height: inherit; font-weight: 400; letter-spacing: normal; text-transform: none; color: inherit; }
 #ajustes .rotulo + .segmento { margin: 0 0 var(--e8); }
+
+/* Abertura para quem volta: continuar é a ação principal */
+.inicio-acoes { display: flex; flex-wrap: wrap; gap: var(--e12); max-width: 100%; }
+#continuar { gap: var(--e12); max-width: 100%; }
+#continuar[hidden] { display: none; }
+#continuar span { padding: var(--e8) 0; text-wrap: balance; }
+#continuar svg { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: calc(1.8px * var(--fino)); transition: transform 160ms var(--sai); }
+@media (hover: hover) and (pointer: fine) { #continuar:hover svg { transform: translateX(3px); } }
+
+/* Compartilhar: a seta dá lugar ao certo, no mesmo botão */
+#f-enviar :is(.envia, .certo) { transform-box: view-box; transform-origin: center; transition: opacity 160ms ease, transform 160ms var(--sai); }
+#f-enviar .certo, #f-enviar.enviado .envia { opacity: 0; transform: scale(.9); }
+#f-enviar .certo { stroke: var(--laranja-texto); }
+#f-enviar.enviado .certo { opacity: 1; transform: none; }
+.gaveta-topo [data-dica] { position: relative; }
+.gaveta-topo [data-dica]::after { inset: calc(100% + 8px) 0 auto auto; transform-origin: 100% 0; white-space: nowrap; } /* abaixo do botão, sem cobrir os vizinhos */
+#f-enviar.avisa::after { opacity: 1 !important; visibility: visible !important; transform: none !important; transition: none !important; }
+
+/* Subiu o nível: as estrelas novas acendem uma a uma, com um anel que passa uma vez */
+@keyframes acender { from { opacity: 0; transform: scale(.9); } }
+@keyframes anel { from { opacity: .8; transform: scale(1); } to { opacity: 0; transform: scale(2.2); } }
+.estrela.nova i { position: relative; animation: acender 260ms var(--sai) var(--vez) backwards; }
+.estrela.nova span { animation: aparecer 200ms ease var(--vez) backwards; }
+.estrela.nova i::before { content: ''; position: absolute; inset: 10px; z-index: -1; border: var(--borda) solid var(--laranja); border-radius: 50%; opacity: 0; pointer-events: none; animation: anel 900ms var(--sai) var(--vez); }
+#novos { position: absolute; z-index: 2; inset: auto auto var(--e24) 50%; translate: -50% 0; padding: var(--e8) var(--e16); border: var(--borda) solid var(--contorno); background: var(--branco); font-weight: 700; white-space: nowrap; pointer-events: none; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity 160ms ease, transform 160ms var(--sai), visibility 160ms; }
+#novos.aberto { opacity: 1; visibility: visible; transform: none; transition-duration: 220ms; }
+.teclado .estrela.nova :is(i, span), .teclado .estrela.nova i::before { animation: none; }
+.teclado #novos { transition: none; }
+@media (prefers-reduced-motion: reduce) { .estrela.nova i { animation-name: aparecer; } .estrela.nova i::before { animation: none; } }
+@media (max-width: 760px) { #novos { z-index: 4; inset: var(--e12) auto auto 50%; transform: translateY(-8px); } } /* embaixo ficam os botões do mapa: aqui o aviso desce do alto */

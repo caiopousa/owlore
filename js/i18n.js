@@ -12,7 +12,7 @@ const UI_EN = {
   'A Última Fogueira': 'The Last Campfire', 'A Última Fogueira, início': 'The Last Campfire, home',
   'Alguém deixou uma história acesa.': 'Someone left a story burning.',
   'Uma antena na Terra captou a história de um povo que não existe mais. Íris traduziu. Téo duvidou de cada linha. Este é o arquivo dos dois.': 'An antenna on Earth picked up the story of a people who no longer exist. Íris translated it. Téo doubted every line. This is their archive.',
-  'Abrir o arquivo': 'Open the archive',
+  'Abrir o arquivo': 'Open the archive', 'Continuar: {0}': 'Continue: {0}',
   'Wiki de fã. Antes de abrir, você escolhe até onde quer saber. Íris, Téo e o sinal na Terra são invenção nossa.': 'A fan wiki. Before opening it, you choose how much you want to know. Íris, Téo and the signal on Earth are our invention.',
   'Sobre e fontes': 'About and sources', 'Projeto de fã, não oficial.': 'Unofficial fan project.',
   'Uma wiki de fã em artigos curtos e conectados, com nível de spoiler, contada por quem recebeu o sinal.': 'A fan wiki in short, connected articles, with spoiler levels, told by those who received the signal.',
@@ -21,6 +21,7 @@ const UI_EN = {
   'Modo escuro': 'Dark mode', 'Modo claro': 'Light mode', 'Tela e som': 'Display and sound', 'Ligar o som': 'Turn sound on', 'Desligar o som': 'Turn sound off',
   'Idioma': 'Language', 'Ajustes': 'Settings', 'Tela': 'Display', 'English': 'English', 'Português': 'Português',
   // céu
+  '{0} novo artigo no céu': '{0} new article in the sky', '{0} novos artigos no céu': '{0} new articles in the sky',
   'Voltar ao mapa': 'Back to the map', 'Formas: as eras': 'Shapes: the eras', 'Artigos': 'Articles', 'Linhas': 'Lines',
   'Mapa dos artigos': 'Article map', 'Legenda': 'Legend', 'Controles do mapa': 'Map controls', 'Reunir todos': 'Gather everyone',
   'Aproximar': 'Zoom in', 'Afastar': 'Zoom out', 'Ver tudo': 'Show all', 'Mostrar até': 'Show up to',
@@ -37,6 +38,7 @@ const UI_EN = {
   'Teorias de fãs': 'Fan theories', 'Teoria': 'Theory', 'Ideias de quem joga, com o que pesa a favor e contra. Nada aqui é fato do jogo.': 'Ideas from players, with what weighs for and against. Nothing here is fact from the game.',
   'Ainda há mais para descobrir aqui': 'There is more to discover here',
   // artigo e ficha
+  'Compartilhar': 'Share', 'Link copiado': 'Link copied', 'Não deu para copiar': 'Could not copy',
   'Caminho': 'Path', 'Fechar': 'Close', 'Voltar': 'Back', 'Ver em tela cheia': 'View full screen', 'Tela cheia': 'Full screen', 'Voltar ao painel': 'Back to the panel', 'Painel': 'Panel',
   'Detalhes': 'Details', 'Abrir só este': 'Open just this one', 'Mudar meu nível': 'Change my level', 'Ver no céu': 'See in the sky',
   'Primeiro palpite': 'First guess', 'Na margem': 'In the margin', 'Anotações': 'Notes', 'Como descobrimos': 'How we found out', 'Como aconteceu': 'How it happened',

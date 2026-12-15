@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>A Última Fogueira</title>
 <meta name="description" content="Uma wiki de fã em artigos curtos e conectados, com nível de spoiler, contada por quem recebeu o sinal.">
+<!-- Prévia do link em redes e chats. Em inglês: quem lê a página ali não roda o site, então não dá para seguir o idioma da pessoa -->
+<link rel="canonical" href="https://owlore.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Last Campfire">
+<meta property="og:title" content="The Last Campfire: an Outer Wilds fan wiki">
+<meta property="og:description" content="Short, connected lore articles. You pick your spoiler level before reading. In English and Portuguese.">
+<meta property="og:url" content="https://owlore.vercel.app/">
+<meta property="og:image" content="https://owlore.vercel.app/img/previa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Last Campfire. Someone left a story burning.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -27,7 +39,8 @@ document.documentElement.dataset.tema = t || (matchMedia('(prefers-color-scheme:
     <h1>A Última Fogueira</h1>
     <p class="apoio">Alguém deixou uma história acesa.</p>
     <p>Uma antena na Terra captou a história de um povo que não existe mais. Íris traduziu. Téo duvidou de cada linha. Este é o arquivo dos dois.</p>
-    <a class="botao principal abrir" href="#ceu"><svg class="pasta" viewBox="0 0 26 24" aria-hidden="true"><path d="M2 21V4H9L11.5 7H22V21Z"/><path class="papelzinho" d="M5.5 18V6H18.5V18Z"/><path class="frente" d="M2 21V11H22V21Z"/></svg>Abrir o arquivo</a>
+    <div class="inicio-acoes"><a class="botao principal" id="continuar" href="#ceu" hidden><span></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg></a>
+    <a class="botao principal abrir" href="#ceu"><svg class="pasta" viewBox="0 0 26 24" aria-hidden="true"><path d="M2 21V4H9L11.5 7H22V21Z"/><path class="papelzinho" d="M5.5 18V6H18.5V18Z"/><path class="frente" d="M2 21V11H22V21Z"/></svg>Abrir o arquivo</a></div>
     <p class="aviso">Wiki de fã. Antes de abrir, você escolhe até onde quer saber. Íris, Téo e o sinal na Terra são invenção nossa. <button class="ver-fontes" data-fontes aria-haspopup="dialog">Sobre e fontes</button></p>
   </div>
 </section>
@@ -63,6 +76,7 @@ document.documentElement.dataset.tema = t || (matchMedia('(prefers-color-scheme:
       <div id="eras" aria-hidden="true"></div>
       <div id="estrelas"></div>
       <button id="grifo" hidden></button>
+      <p id="novos" role="status"></p>
       <p id="reuniao" role="status"><strong></strong><span></span></p>
       <div id="reuniao-acoes"><button id="sair">Voltar ao mapa</button></div>
       <div id="mapa-mais"></div>
@@ -100,6 +114,8 @@ document.documentElement.dataset.tema = t || (matchMedia('(prefers-color-scheme:
       <div class="puxador" aria-hidden="true"></div>
       <div class="gaveta-topo">
         <div id="trilha" role="navigation" aria-label="Caminho"><ol></ol></div>
+        <span id="f-aviso" role="status"></span>
+        <button class="botao" id="f-enviar" aria-label="Compartilhar" data-dica="Compartilhar"><svg viewBox="0 0 16 16" aria-hidden="true"><g class="envia"><path d="M8 10V1.5M4.5 5L8 1.5L11.5 5"/><path d="M5 7.5H2V14.5H14V7.5H11"/></g><path class="certo" d="M2.5 8.5L6.5 12.5L13.5 4"/></svg></button>
         <button class="botao" id="f-amplo" aria-pressed="false" aria-label="Ver em tela cheia" data-dica="Tela cheia"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="abre" d="M9 2H14V7M7 14H2V9M14 2L9.5 6.5M2 14L6.5 9.5"/><path class="fecha" d="M10 2V6H14M6 14V10H2M10 6L14 2M6 10L2 14"/></svg></button>
         <a class="botao" id="f-fechar" href="#ceu" aria-label="Fechar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2L14 14M14 2L2 14"/></svg></a>
       </div>

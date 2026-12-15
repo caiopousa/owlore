@@ -89,7 +89,22 @@ function surgir(no) { // a tarja sai da esquerda para a direita e o foco segue p
 }
 function nivelPadrao() { if (estado.nivel == null) { estado.nivel = 0; salvar(); pintar(); } } // fechou sem escolher: o mais seguro
 function fecharNivel() { $('#nivel').close(); nivelPadrao(); } // não espera o evento close, que pode demorar
-function usarNivel(i) { if (i !== estado.nivel) dispersar(); estado.nivel = i; salvar(); $('#nivel').close(); pintar(); rota(); }
+function usarNivel(i) {
+  const antes = estado.nivel == null ? null : docs.filter(visivel); // na primeira escolha tudo é novo: não há o que destacar
+  if (i !== estado.nivel) dispersar();
+  estado.nivel = i; salvar(); $('#nivel').close(); pintar(); rota();
+  if (antes) anunciarNovos(docs.filter((d) => visivel(d) && !antes.includes(d)));
+}
+let novosAte = 0;
+function anunciarNovos(novos) { // subiu o nível: as estrelas que entraram acendem em sequência e o mapa diz quantas são
+  clearTimeout(novosAte); docs.forEach((d) => botoes[d.id].classList.remove('nova')); $('#novos').classList.remove('aberto');
+  if (!novos.length || vista !== 'ceu' || aberto || $('#app').hidden) return;
+  estado.era = eras.length; salvar(); atualizar(); verTudo(); // a linha do tempo podia estar escondendo alguma
+  novos.forEach((d, i) => { botoes[d.id].style.setProperty('--vez', 120 + i * Math.min(50, 600 / novos.length) + 'ms'); botoes[d.id].classList.add('nova'); });
+  $('#novos').textContent = t(novos.length === 1 ? '{0} novo artigo no céu' : '{0} novos artigos no céu', novos.length);
+  $('#novos').classList.add('aberto');
+  novosAte = setTimeout(() => { $('#novos').classList.remove('aberto'); novos.forEach((d) => botoes[d.id].classList.remove('nova')); }, 4500);
+}
 function passoNivel(confirma) { // a mesma janela troca de passo: não empilha outra por cima
   const de = $('#nivel-escolha'), para = $('#nivel-confirma');
   de.hidden = confirma; para.hidden = !confirma;
@@ -588,6 +603,22 @@ function emoldurar(grupo, desliza) {
 }
 const grupos = document.querySelectorAll('nav, .ordem');
 let vistaAntes = null;
+// Troca de aba: os blocos entram em sequência, de cima para baixo. Só os que estão na tela, e a fila toda começa em até 200ms, seja qual for o tamanho.
+let entrando = [];
+function entrarVista() {
+  entrando.forEach((a) => a.cancel()); entrando = []; // trocou de novo no meio: nada fica pendurado
+  const anima = (e, quadro, duration, delay = 0) => entrando.push(e.animate([quadro, {}], { duration, delay, easing: 'cubic-bezier(.23, 1, .32, 1)', fill: 'backwards' }));
+  const caixa = $('#' + vista);
+  if (calmo.matches) return anima(caixa, { opacity: 0 }, 150);
+  const r = caixa.getBoundingClientRect(), naTela = (e) => { const q = e.getBoundingClientRect(); return q.height && q.bottom > r.top && q.top < r.bottom; };
+  if (vista === 'ceu') { // quem move as estrelas é a câmera: aqui elas só acendem, da esquerda para a direita
+    const x = (d) => alvo[d.id]?.[0] ?? 0, lista = docs.filter((d) => visivel(d)).sort((a, b) => x(a) - x(b));
+    anima(fundo, { opacity: 0 }, 260); anima($('#eras'), { opacity: 0 }, 200);
+    return lista.forEach((d, i) => anima(botoes[d.id], { opacity: 0 }, 200, i * Math.min(30, 200 / lista.length)));
+  }
+  const blocos = [...caixa.querySelectorAll(vista === 'guia' ? '.guia-topo, #grupos h3, #grupos li' : '#resumo > h2, #capitulos > li')].filter(naTela);
+  blocos.forEach((e, i) => anima(e, { opacity: 0, transform: 'translateY(8px)' }, 240, i * Math.min(40, 200 / blocos.length)));
+}
 function atualizar() {
   $('#progresso').textContent = t('{0} de {1} lidos', docs.filter((d) => visivel(d) && lido(d.id)).length, docs.filter(visivel).length);
   $('#rever').hidden = !leuTudo();
@@ -610,7 +641,7 @@ function atualizar() {
   $('#resumo').hidden = vista !== 'resumo'; $('#guia').hidden = vista !== 'guia';
   calcularAlvos();
   grupos.forEach((x) => emoldurar(x, true));
-  if (vistaAntes && vistaAntes !== vista && !teclado()) $('#' + vista).animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: 'ease' });
+  if (vistaAntes && vistaAntes !== vista && !teclado()) entrarVista();
   vistaAntes = vista;
 }
 
@@ -1034,9 +1065,16 @@ puxarParaFechar($('#fontes'), fecharFontes);
 $('#nivel-fechar').onclick = fecharNivel;
 
 // ---------- Endereços: #inicio, #ceu, #resumo, #guia, #d1, #d2... e #vale-incerto... Todo artigo e ficha tem link próprio. ----------
+function pintarInicio() { // quem já leu algo continua do próximo artigo não lido; o arquivo vira a segunda opção
+  const s = sequencia().filter(visivel), ultimo = s.findIndex((d) => d.id === estado.lidos.at(-1));
+  const px = estado.nivel != null && estado.lidos.length ? s.slice(ultimo + 1).find((d) => !lido(d.id)) || s.find((d) => !lido(d.id)) : null;
+  $('#continuar').hidden = !px; $('.abrir').classList.toggle('principal', !px);
+  if (px) { $('#continuar').href = '#' + px.id; $('#continuar span').textContent = t('Continuar: {0}', px.title); }
+}
 function rota() {
   const h = location.hash.slice(1);
   guardarPonto();
+  $('#novos').classList.remove('aberto');
   const inicio = !doc(h) && !ficha(h) && !['ceu', 'resumo', 'guia'].includes(h);
   if (mergulho && h !== 'ceu') emergir();
   $('#app').classList.toggle('chegando', !!mergulho);
@@ -1051,7 +1089,7 @@ function rota() {
   if (h === 'ceu' && escolhida) { dispersar(); grifar(escolhida); destacar(null); }
   escolhida = null;
   document.title = t('A Última Fogueira');
-  if (inicio) return;
+  if (inicio) return pintarInicio();
   vista = h;
   atualizar();
   if (vista === 'ceu') medir();
@@ -1139,6 +1177,20 @@ aplicarTema(); criar(); pintar(); atualizar(); rota(); requestAnimationFrame(qua
 function pintarAmplo() { const b = $('#f-amplo'), sim = !!estado.amplo; $('#artigo').classList.toggle('amplo', sim); b.setAttribute('aria-pressed', sim); b.setAttribute('aria-label', sim ? t('Voltar ao painel') : t('Ver em tela cheia')); b.dataset.dica = sim ? t('Painel') : t('Tela cheia'); }
 $('#f-amplo').onclick = () => { estado.amplo = !estado.amplo; salvar(); pintarAmplo(); };
 pintarAmplo();
+
+// Compartilhar: no toque, a folha do próprio sistema; no computador, copia o link. O link leva ao artigo, e quem abre vê o que couber no próprio nível
+let enviado = 0;
+$('#f-enviar').onclick = async () => {
+  const b = $('#f-enviar'), url = location.origin + location.pathname + location.hash;
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) { navigator.share({ title: document.title, url }).catch(() => {}); return; } // fechar sem enviar também cai no catch
+  let deu = true;
+  try { await navigator.clipboard.writeText(url); } catch { deu = false; }
+  const dizer = (texto) => { b.dataset.dica = texto; b.setAttribute('aria-label', texto); };
+  clearTimeout(enviado);
+  b.classList.toggle('enviado', deu); b.classList.add('avisa'); dizer(deu ? t('Link copiado') : t('Não deu para copiar'));
+  $('#f-aviso').textContent = b.dataset.dica;
+  enviado = setTimeout(() => { b.classList.remove('enviado', 'avisa'); $('#f-aviso').textContent = ''; dizer(t('Compartilhar')); }, 2000);
+};
 
 // Ajustes: o menu abre embaixo do botão, alinhado pela direita, e cresce a partir dele
 $('#ajustes').addEventListener('beforetoggle', (ev) => {
