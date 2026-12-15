@@ -32,7 +32,7 @@ function indexar() { // refeito a cada abertura: o nível e os lacres podem ter 
     }),
     ...GUIA.filter(visivel).map((f) => {
       const it = item(f, f.tipo, f.nome, f.frase, f.tipo === 'lugar' || f.tipo === 'teoria' ? '' : f.original);
-      if (f.tipo === 'teoria') it.por('teoria', 60, { era: true }); else it.por(f.original, 60, { apelido: true });
+      if (f.tipo === 'teoria') it.por(t('teoria'), 60, { era: true }); else it.por(f.original, 60, { apelido: true });
       trechos(it, f.texto, f.id); pontosDe(it, f.pontos);
       return it;
     }),
@@ -104,7 +104,7 @@ function resultado(it, i, palavras) {
   const a = el('a', { href: '#' + it.o.id, id: 'b-' + i, tabIndex: -1 }), texto = el('span', { className: 'b-texto' }), c = it.trecho;
   a.setAttribute('role', 'option');
   const frase = el('small');
-  if (c?.detalhe) { frase.append(el('b', {}, 'Detalhe: ')); marcar(frase, c.resto ? `${c.t}. ${recortar(c.resto, palavras)}` : `${c.detalhe}. ${recortar(c.t, palavras)}`, palavras); }
+  if (c?.detalhe) { frase.append(el('b', {}, t('Detalhe: '))); marcar(frase, c.resto ? `${c.t}. ${recortar(c.resto, palavras)}` : `${c.detalhe}. ${recortar(c.t, palavras)}`, palavras); }
   else if (c?.apelido) marcar(frase, it.frase, palavras).prepend(marcar(el('b'), c.t.split(', ').find((t) => palavras.some((p) => achar({ n: cru1(t), nome: true }, p))) || c.t, palavras), '. ');
   else marcar(frase, c && !c.frase ? recortar(c.t, palavras) : it.frase, palavras);
   texto.append(marcar(el('strong'), it.nome, palavras), frase);
@@ -168,7 +168,7 @@ function buscar() {
   busca.achados = tudo.filter((it) => !busca.filtro || it.tipo === busca.filtro);
   if (!busca.achados.length && tudo.length) aviso = t('Nada em {0}. Há resultados em outros tipos.', TIPO_BUSCA[busca.filtro][0].toLowerCase());
   $('#b-aviso').textContent = aviso; $('#b-aviso').hidden = !aviso;
-  $('#b-status').textContent = termo ? `${busca.achados.length} ${busca.achados.length === 1 ? 'resultado' : 'resultados'}` : '';
+  $('#b-status').textContent = termo ? `${busca.achados.length} ${t(busca.achados.length === 1 ? 'resultado' : 'resultados')}` : '';
   $('#b-lista').replaceChildren(...busca.achados.map((it, i) => resultado(it, i, palavras)));
   $('#b-rolar').scrollTop = 0;
   // O aviso não depende do que foi digitado: dizer "há algo lacrado com esse nome" já seria spoiler.

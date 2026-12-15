@@ -1,5 +1,5 @@
 // Som ambiente: fogueira, vento e, na reunião, um acorde lento. Tudo é gerado aqui, na hora: nenhum arquivo e nada da trilha do jogo.
-// Começa desligado. Quem liga encontra ligado na próxima visita, depois do primeiro toque (os navegadores exigem).
+// Começa ligado, com o ambiente em 30%, e toca a partir do primeiro toque (os navegadores exigem). Quem desliga encontra desligado na próxima visita.
 const som = { ctx: null, estalo: 0, para: 0, acordeT: 0, dedilha: 0 };
 const CENAS = { // volume de cada camada em cada tela
   inicio: { fogo: .8, vento: .12, acorde: 0, banjo: .8, ceu: .25 },
@@ -154,16 +154,16 @@ function tocar(sim) { // liga e desliga sem corte seco
   if (!som.ctx) return;
   clearTimeout(som.estalo); clearTimeout(som.para); clearTimeout(som.dedilha);
   const t = som.ctx.currentTime, g = som.mestre.gain;
-  g.cancelScheduledValues(t); g.setTargetAtTime(sim ? volume() : 0, t, sim ? .5 : .12); // .55: o ambiente fica atrás da leitura
+  g.cancelScheduledValues(t); g.setTargetAtTime(sim ? volume() : 0, t, sim ? .5 : .12);
   if (sim) { som.ctx.resume(); cena(); estalar(); som.dedilha = setTimeout(dedilhar, 1500); } else if (!estado.somUi) som.para = setTimeout(() => som.ctx.suspend(), 700);
 }
 function pintarSom() {
   document.querySelectorAll('[data-troca=som]').forEach((b) => b.setAttribute('aria-checked', !!estado.som));
   document.querySelectorAll('[data-troca=sons-ui]').forEach((b) => b.setAttribute('aria-checked', !!estado.somUi));
-  document.querySelectorAll('.volume').forEach((v) => { v.value = estado.volume ?? 55; v.style.setProperty('--v', v.value + '%'); v.hidden = !estado.som; });
+  document.querySelectorAll('.volume').forEach((v) => { v.value = estado.volume; v.style.setProperty('--v', v.value + '%'); v.hidden = !estado.som; });
   // o botão de som da reunião saiu: o som fica só no topo
 }
-const volume = () => (estado.volume ?? 55) / 100; // 55: o ambiente fica atrás da leitura
+const volume = () => estado.volume / 100; // o ambiente fica atrás da leitura
 const alternarSom = () => { estado.som = !estado.som; salvar(); pintarSom(); tocar(estado.som); };
 const alternarUi = () => { estado.somUi = !estado.somUi; salvar(); pintarSom(); acordar(); if (estado.somUi) setTimeout(() => soar('abrir'), 60); }; // ao ligar, uma amostra
 if (window.AudioContext) {
@@ -176,9 +176,11 @@ if (window.AudioContext) {
   }; });
   addEventListener('hashchange', cena);
   new MutationObserver(cena).observe(ceu, { attributeFilter: ['class'] }); // começo e fim da reunião
+  new MutationObserver(cena).observe($('#abertura'), { attributeFilter: ['hidden'] }); // a abertura só some no fim do mergulho, depois do hashchange
   document.addEventListener('visibilitychange', () => { if (estado.som && som.ctx) tocar(!document.hidden); else if (estado.somUi && som.ctx && !document.hidden) acordar(); }); // aba escondida fica em silêncio
-  const primeiro = (ev) => { // já estava ligado em outra visita: volta no primeiro toque
+  const primeiro = (ev) => { // começa no primeiro toque
     if (ev.target.closest?.('[data-troca=som], [data-troca=sons-ui], #som-reuniao')) return;
+    if (navigator.userActivation && !navigator.userActivation.isActive) return; // Esc, por exemplo, não libera o áudio: espera o próximo gesto
     if (estado.som && !som.ctx) tocar(true); else if (estado.somUi) acordar();
     removeEventListener('pointerup', primeiro); removeEventListener('keydown', primeiro);
   };

@@ -40,7 +40,7 @@ const UI_EN = {
   'Caminho': 'Path', 'Fechar': 'Close', 'Voltar': 'Back', 'Ver em tela cheia': 'View full screen', 'Tela cheia': 'Full screen', 'Voltar ao painel': 'Back to the panel', 'Painel': 'Panel',
   'Detalhes': 'Details', 'Abrir só este': 'Open just this one', 'Mudar meu nível': 'Change my level', 'Ver no céu': 'See in the sky',
   'Primeiro palpite': 'First guess', 'Na margem': 'In the margin', 'Anotações': 'Notes', 'Como descobrimos': 'How we found out', 'Como aconteceu': 'How it happened',
-  'Por quê?': 'Why?', 'Próximo: ': 'Next: ', 'Não lido': 'Unread', 'Lido': 'Read', 'Ordem dos artigos': 'Article order',
+  'Por quê?': 'Why?', 'Próximo: ': 'Next: ', 'Anterior: ': 'Previous: ', 'Sinal {0}': 'Signal {0}', 'Não lido': 'Unread', 'Lido': 'Read', 'Ordem dos artigos': 'Article order',
   'Lacrado': 'Sealed', 'Sinal lacrado': 'Sealed signal', 'Ficha lacrada': 'Sealed entry', 'Continue por aqui': 'Keep going',
   'Levou a': 'Led to', 'Veio de': 'Came from', 'Quem e onde': 'Who and where', 'Fala sobre': 'About', 'Aparece em': 'Appears in', 'Ligado a': 'Linked to',
   'Fim. Ver o céu': 'The end. See the sky', 'Fim. Ver a história': 'The end. See the story', 'Fim. Ver o guia': 'The end. See the guide',
@@ -67,6 +67,7 @@ const UI_EN = {
   'Buscar na wiki': 'Search the wiki', 'Filtrar por tipo': 'Filter by type', 'Resultados': 'Results', 'Limpar': 'Clear', 'Relacionados': 'Related',
   'a': 'to', 'escolher': 'choose', 'abrir': 'open', 'fechar': 'close', 'Artigo': 'Article', 'Sugestões': 'Suggestions', 'Tudo': 'All',
   'A busca só mostra o que cabe no seu nível': 'Search only shows what fits your level',
+  'Detalhe: ': 'Detail: ', 'resultado': 'result', 'resultados': 'results', 'teoria': 'theory',
   'Nada com “{0}”. Você quis dizer:': 'Nothing for “{0}”. Did you mean:', 'Nada com “{0}”. Tente uma palavra só, ou o nome em inglês.': 'Nothing for “{0}”. Try a single word.',
   'Nada em {0}. Há resultados em outros tipos.': 'Nothing in {0}. There are results in other types.',
   // sobre e fontes

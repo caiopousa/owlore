@@ -28,7 +28,7 @@ function forma(n) {
 const CHAVE = 'dossie-kiwi-wiki'; // nome antigo do projeto: trocar apagaria o progresso salvo
 let salvo = {};
 try { salvo = JSON.parse(localStorage.getItem(CHAVE)) || {}; } catch { /* começa do zero */ }
-const estado = { lidos: [], ordem: 'aconteceu', era: eras.length, visao: 'cards', ...salvo };
+const estado = { lidos: [], ordem: 'aconteceu', era: eras.length, visao: 'cards', som: true, somUi: true, volume: 30, ...salvo };
 estado.lidos = estado.lidos.filter(doc);
 if (![0, 1, 2, 3].includes(estado.nivel)) estado.nivel = null; // null: ainda não escolheu
 estado.era = Math.min(estado.era, eras.length);
@@ -304,7 +304,7 @@ function reunir(pronta) { // pronta: já estava aberta antes de recarregar, ent�
   reuniao = { inicio: performance.now() + (pronta === true ? -ACENDER - 3000 : 350), roda: roda.map((d) => d.id), fogo: nivel() >= 2 }; // antes do nível 2 o centro é só o sinal: a fogueira seria spoiler
   for (const d of docs) botoes[d.id].classList.toggle('na-roda', roda.includes(d));
   ceu.classList.add('reuniao'); travarMapa(true);
-  $('#reuniao strong').textContent = reuniao.fogo ? 'Todos em volta do fogo.' : t('Você leu tudo até aqui.');
+  $('#reuniao strong').textContent = reuniao.fogo ? t('Todos em volta do fogo.') : t('Você leu tudo até aqui.');
   $('#reuniao span').textContent = [t('O resto espera você jogar.'), t('O resto espera você chegar ao final.'), t('O jogo base está inteiro aqui.'), t('Não sobrou nada lacrado.')][nivel()];
 }
 function dispersar() {
@@ -669,7 +669,7 @@ const textos = (lista, id, ate) => lista.map((t, i) => {
   return b;
 });
 const cartaoArtigo = (o, rotulo) => {
-  const link = el('a', { href: '#' + o.id }, el('small'), nomear(el('strong'), titulo(o), visivel(o)), el('i', { innerHTML: '<svg viewBox="0 0 16 16"><path d="M3 8H13M9 4L13 8L9 12"/></svg>' }), el('span', { textContent: visivel(o) ? ARTIGOS[o.id]?.frase || o.summary + '.' : `Nível: ${NIVEIS[o.nivel][0]}` }));
+  const link = el('a', { href: '#' + o.id }, el('small'), nomear(el('strong'), titulo(o), visivel(o)), el('i', { innerHTML: '<svg viewBox="0 0 16 16"><path d="M3 8H13M9 4L13 8L9 12"/></svg>' }), el('span', { textContent: visivel(o) ? ARTIGOS[o.id]?.frase || o.summary + '.' : t('Nível: {0}', NIVEIS[o.nivel][0]) }));
   rotulo(link.firstChild);
   return el('li', {}, link);
 };
@@ -776,7 +776,7 @@ function linhas(pontos = [], id, ate) { // nome e texto, com lacre por linha. Se
 }
 function botoesDoFim(px, fim, ax) {
   const a = $('#f-anterior'); a.hidden = !ax;
-  if (ax) { a.href = '#' + ax.id; a.dataset.dica = 'Anterior: ' + (ax.title || ax.nome); a.setAttribute('aria-label', a.dataset.dica); }
+  if (ax) { a.href = '#' + ax.id; a.dataset.dica = t('Anterior: ') + (ax.title || ax.nome); a.setAttribute('aria-label', a.dataset.dica); }
   $('#f-fechar').href = '#' + vista;
   $('#f-proximo').href = px ? '#' + px.id : fim[0];
   if (!px && $('#f-lacre').hidden === false) fim = [fim[0], fim[1].slice(5)]; // folha lacrada: não houve leitura para dar por terminada
@@ -792,7 +792,7 @@ function abrir(id) {
   atualizar();
   document.title = (ve ? d.title : t('Sinal lacrado')) + ' | ' + t('A Última Fogueira');
   grifo = null;
-  $('#f-num').textContent = 'Sinal ' + d.found;
+  $('#f-num').textContent = t('Sinal {0}', d.found);
   $('#f-forma').innerHTML = forma(d.era);
   nomear($('#f-era'), ve ? `${era(d).name}, ${era(d).when}` : nomeEra(era(d)), ve || eraVisivel(era(d)));
   $('#f-lacre').hidden = ve; $('#f-texto').hidden = !ve; $('#f-detalhes').hidden = !ve || !a.detalhes;
@@ -811,7 +811,7 @@ function abrir(id) {
       return cartaoArtigo(doc(saida ? r.b : r.a), (s) => { s.innerHTML = ico(tp); s.append(r.type === 'causa' ? t(saida ? 'Levou a' : 'Veio de') : tp.nome); });
     }));
     $('.ligados').hidden = false;
-    listarFichas('Quem e onde', GUIA.filter((f) => f.em.includes(id) && visivel(f)));
+    listarFichas(t('Quem e onde'), GUIA.filter((f) => f.em.includes(id) && visivel(f)));
   } else lacrar(d, t('Sinal lacrado'), abrir);
   const s = sequencia(), px = s.slice(s.indexOf(d) + 1).find(visivel), ax = s.slice(0, s.indexOf(d)).findLast(visivel); // nenhum dos dois cai em um lacrado
   if (ve && falta()) botoesDoFim(null, ['#ceu', t('Fim. Ver o céu')], ax); // terminou o nível: o mapa tem algo para mostrar
@@ -945,7 +945,7 @@ function abrirFicha(id) {
     const [n, onde, url] = f.fonte || [];
     $('#c-fonte').hidden = !f.fonte;
     if (f.fonte) $('#c-fonte').replaceChildren(t('Fonte: '), ...(n <= ate ? [el('a', { href: url, target: '_blank', rel: 'noopener', textContent: onde }), t('. Texto resumido por nós.')] : [t('a conversa original conta mais do que o seu nível. O link aparece em “{0}”.', NIVEIS[n][0])]));
-    $('#f-rel-titulo').textContent = f.tipo === 'teoria' ? 'Fala sobre' : t('Aparece em');
+    $('#f-rel-titulo').textContent = f.tipo === 'teoria' ? t('Fala sobre') : t('Aparece em');
     $('#f-relacoes').replaceChildren(...vistos.map((d) => cartaoArtigo(d, (s) => s.append(nomear(el('span'), nomeEra(era(d)), eraVisivel(era(d)))))));
     $('#f-fechados').replaceChildren(...(fechados ? [haMais()] : []));
     $('.ligados').hidden = false;
@@ -966,7 +966,7 @@ function grifar(id) {
   const f = ficha(id), ids = docs.filter((d) => f.em.includes(d.id) && visivel(d)).map((d) => d.id);
   grifo = new Set(ids); estado.era = eras.length; verTudo();
   $('#grifo').hidden = false;
-  $('#grifo').textContent = `${f.nome}: ${ids.length} ${ids.length === 1 ? 'artigo' : 'artigos'} ×`;
+  $('#grifo').textContent = `${f.nome}: ${ids.length} ${t(ids.length === 1 ? 'artigo' : 'artigos')} ×`;
   $('#grifo').setAttribute('aria-label', t('Mostrando {0}. Voltar ao mapa completo', f.nome));
 }
 function soltarGrifo() { grifo = null; $('#grifo').hidden = true; destacar(null); }
@@ -1136,7 +1136,7 @@ if (ficha(location.hash.slice(1))) vista = 'guia';
 aplicarTema(); criar(); pintar(); atualizar(); rota(); requestAnimationFrame(quadro);
 
 // Tela cheia da ficha (só no computador; no celular a gaveta já ocupa a tela). Fica lembrada entre visitas.
-function pintarAmplo() { const b = $('#f-amplo'), sim = !!estado.amplo; $('#artigo').classList.toggle('amplo', sim); b.setAttribute('aria-pressed', sim); b.setAttribute('aria-label', sim ? 'Voltar ao painel' : t('Ver em tela cheia')); b.dataset.dica = sim ? 'Painel' : t('Tela cheia'); }
+function pintarAmplo() { const b = $('#f-amplo'), sim = !!estado.amplo; $('#artigo').classList.toggle('amplo', sim); b.setAttribute('aria-pressed', sim); b.setAttribute('aria-label', sim ? t('Voltar ao painel') : t('Ver em tela cheia')); b.dataset.dica = sim ? t('Painel') : t('Tela cheia'); }
 $('#f-amplo').onclick = () => { estado.amplo = !estado.amplo; salvar(); pintarAmplo(); };
 pintarAmplo();
 
