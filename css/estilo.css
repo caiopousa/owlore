@@ -90,6 +90,13 @@ button, .botao { min-height: 44px; padding: 0 var(--e16); border: var(--borda) s
 .roda .cheio { fill: var(--laranja); stroke: var(--laranja); animation: encher 260ms var(--sai) calc(700ms + var(--i) * 70ms) backwards; }
 @keyframes surgir { from { opacity: 0; transform: scale(.9); } }
 @keyframes encher { from { opacity: 0; transform: scale(.4); } }
+/* Logo do topo: os lugares começam em contorno cinza e acendem conforme a pessoa conhece cada um */
+.logo-lugares { width: 44px; height: 44px; }
+.logo-lugares .lenha { stroke-width: calc(1px * var(--fino)); }
+#lugares circle { transform-box: fill-box; transform-origin: center; stroke: var(--discreto); stroke-width: calc(1px * var(--fino)); }
+#lugares .aceso { fill: var(--laranja); stroke: var(--laranja); opacity: 0; transform: scale(.4); transition: opacity 200ms ease 160ms, transform 260ms var(--sai) 160ms; } /* espera a gaveta começar a abrir, para ser visto */
+#lugares .aceso.sim { opacity: 1; transform: none; }
+.teclado #lugares .aceso { transition: none; }
 .logo-roda .brasa { fill: none; stroke: var(--laranja); stroke-width: calc(.75px * var(--fino)); }
 .logo-roda .chama { transform-box: fill-box; transform-origin: 50% 67%; animation: encher 300ms var(--sai) 1300ms backwards; } /* o fogo começa em contorno e acende por último, quando a roda está completa */
 .teclado :is(.roda circle, .logo-roda .chama) { animation: none; }
@@ -735,7 +742,6 @@ header [data-dica]::after { top: calc(100% + 8px); left: 50%; translate: -50% 0;
   nav a, nav .moldura { padding: 0 var(--e4); }
   #ver-nivel { width: 44px; min-width: 44px; padding: 0; justify-content: center; }
 }
-@media (max-width: 365px) { header .marca { display: none; } } /* o início continua no menu do Céu e na abertura */
 /* Teorias: contorno tracejado em tudo, porque não são fato */
 .grupo-teoria > .aviso { margin-bottom: var(--e16); }
 .cards .grupo-teoria ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--e16); }
@@ -1014,3 +1020,19 @@ header [data-dica]::after { top: calc(100% + 8px); left: 50%; translate: -50% 0;
 .teclado #novos { transition: none; }
 @media (prefers-reduced-motion: reduce) { .estrela.nova i { animation-name: aparecer; } .estrela.nova i::before { animation: none; } }
 @media (max-width: 760px) { #novos { z-index: 4; inset: var(--e12) auto auto 50%; transform: translateY(-8px); } } /* embaixo ficam os botões do mapa: aqui o aviso desce do alto */
+
+/* Abas no celular: descem para uma barra embaixo, ao alcance do polegar, e o topo fica com o nome e as ações */
+.aba { display: none; width: 24px; height: 24px; fill: var(--branco); stroke: currentColor; stroke-width: calc(1.7px * var(--fino)); }
+@media (max-width: 760px) {
+  :root { --abas: calc(56px + env(safe-area-inset-bottom)); }
+  #app { padding-bottom: var(--abas); }
+  nav { position: fixed; inset: auto 0 0; height: var(--abas); padding-bottom: env(safe-area-inset-bottom); border-top: 1px solid var(--preto); background: var(--branco); }
+  nav a { flex: 1; flex-direction: column; justify-content: center; gap: var(--e4); padding: 0; font-size: 12px; line-height: 16px; }
+  nav a [data-texto]::after { font-size: inherit; }
+  .aba { display: block; }
+  nav [aria-current] .aba { stroke: var(--laranja); }
+  nav .moldura { inset: -1px auto auto 0; height: 3px; padding: 0 var(--e32); }
+  footer { padding-bottom: var(--e12); } /* a área segura do aparelho já fica na barra */
+  header .marca { font-size: var(--t-texto); }
+}
+@media (min-width: 375px) and (max-width: 760px) { header .marca span { display: inline; } }

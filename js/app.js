@@ -25,11 +25,14 @@ function forma(n) {
 }
 
 // ---------- Estado (só o que já foi lido e as preferências) ----------
+// O logo do topo tem um lugar para cada pessoa em volta do fogo: acende quando a ficha dela é aberta. Nada na tela diz o que é, para não adiantar o final
+const RODA = ['esker', 'chert', 'riebeck', 'gabbro', 'feldspar', 'solanum', 'prisioneiro'];
+const pintarRoda = () => document.querySelectorAll('#lugares .aceso').forEach((c, i) => c.classList.toggle('sim', estado.visitas.includes(RODA[i])));
 const CHAVE = 'dossie-kiwi-wiki'; // nome antigo do projeto: trocar apagaria o progresso salvo
 let salvo = {};
 try { salvo = JSON.parse(localStorage.getItem(CHAVE)) || {}; } catch { /* começa do zero */ }
-const estado = { lidos: [], ordem: 'aconteceu', era: eras.length, visao: 'cards', som: true, somUi: true, volume: 30, ...salvo };
-estado.lidos = estado.lidos.filter(doc);
+const estado = { lidos: [], visitas: [], ordem: 'aconteceu', era: eras.length, visao: 'cards', som: true, somUi: true, volume: 30, ...salvo };
+estado.lidos = estado.lidos.filter(doc); estado.visitas = estado.visitas.filter((id) => RODA.includes(id));
 if (![0, 1, 2, 3].includes(estado.nivel)) estado.nivel = null; // null: ainda não escolheu
 estado.era = Math.min(estado.era, eras.length);
 // Tema: o do aparelho, até a pessoa escolher. O mapa é um canvas e lê as cores daqui.
@@ -601,6 +604,28 @@ function emoldurar(grupo, desliza) {
   m.classList.toggle('desliza', desliza && !!m.style.width);
   m.style.width = ativa.offsetWidth + 'px'; m.style.transform = `translateX(${ativa.offsetLeft}px)`;
 }
+pintarRoda();
+// Roda completa: cada lugar pinga na sua vez e o fogo aviva no fim. Acontece uma vez, quando o logo está à vista; depois, só ao passar o mouse
+const rodaCheia = () => RODA.every((id) => estado.visitas.includes(id));
+let pingando = 0;
+function pingar() {
+  if (performance.now() < pingando) return;
+  const VEZ = 90, pares = [...document.querySelectorAll('#lugares .aceso')], fim = pares.length * VEZ, sai = 'cubic-bezier(.23, 1, .32, 1)';
+  pingando = performance.now() + fim + 700;
+  pares.forEach((c, i) => {
+    if (calmo.matches) return c.animate([{ opacity: 1 }, { opacity: .3 }, { opacity: 1 }], { duration: 300, delay: i * VEZ, easing: 'ease' });
+    c.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.4)', offset: .35 }, { transform: 'scale(1)' }], { duration: 320, delay: i * VEZ, easing: 'ease-in-out' });
+    c.previousElementSibling.animate([{ stroke: tinta.laranja, opacity: .9, transform: 'scale(1)' }, { stroke: tinta.laranja, opacity: 0, transform: 'scale(2.8)' }], { duration: 600, delay: i * VEZ, easing: sai }); // o contorno vira a onda
+  });
+  if (!calmo.matches) $('.logo-lugares .chama').animate([{ transform: 'none' }, { transform: 'scale(1.18)', offset: .35 }, { transform: 'none' }], { duration: 420, delay: fim, easing: 'ease-in-out' });
+}
+function festejar() {
+  if (estado.completou || !rodaCheia() || $('#app').hidden || $('#artigo').matches(':modal')) return; // no celular a ficha cobre o topo: espera fechar
+  estado.completou = true; salvar();
+  pingar(); dispatchEvent(new Event('roda-completa'));
+}
+$('#artigo').addEventListener('close', () => setTimeout(festejar, 350));
+$('header .marca').addEventListener('pointerenter', (ev) => { if (ev.pointerType === 'mouse' && rodaCheia()) pingar(); });
 const grupos = document.querySelectorAll('nav, .ordem');
 let vistaAntes = null;
 // Troca de aba: os blocos entram em sequência, de cima para baixo. Só os que estão na tela, e a fila toda começa em até 200ms, seja qual for o tamanho.
@@ -966,6 +991,7 @@ function abrirFicha(id) {
   grifo = ve && vistos.length ? new Set(vistos.map((d) => d.id)) : null;
   $('#f-lacre').hidden = ve; $('#f-texto').hidden = !ve;
   if (ve) {
+    if (RODA.includes(id) && !estado.visitas.includes(id)) { estado.visitas.push(id); salvar(); pintarRoda(); setTimeout(festejar, 600); }
     const ate = Math.max(nivel(), f.nivel);
     $('#c-tipo').textContent = TIPO[f.tipo][1];
     $('#c-icone').replaceChildren(retrato(f, true));

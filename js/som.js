@@ -174,6 +174,7 @@ if (window.AudioContext) {
     document.querySelectorAll('.volume').forEach((o) => { o.value = v.value; o.style.setProperty('--v', v.value + '%'); });
     if (estado.som && som.ctx) som.mestre.gain.setTargetAtTime(volume(), som.ctx.currentTime, .08);
   }; });
+  addEventListener('roda-completa', () => soar('descoberta'));
   addEventListener('hashchange', cena);
   new MutationObserver(cena).observe(ceu, { attributeFilter: ['class'] }); // começo e fim da reunião
   new MutationObserver(cena).observe($('#abertura'), { attributeFilter: ['hidden'] }); // a abertura só some no fim do mergulho, depois do hashchange

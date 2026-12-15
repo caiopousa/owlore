@@ -47,11 +47,11 @@ document.documentElement.dataset.tema = t || (matchMedia('(prefers-color-scheme:
 
 <div id="app" hidden>
   <header>
-    <a class="marca" href="#inicio" aria-label="A Última Fogueira, início"><svg class="logo" viewBox="-10 -7.5 20 20" aria-hidden="true"><path class="chama" d="M0-6.8L5.6 3.2H-5.6Z"/><path class="lenha" d="M-9 9.5L9 5.5M-9 5.5L9 9.5"/></svg><span>A Última Fogueira</span></a>
+    <a class="marca" href="#inicio" aria-label="A Última Fogueira, início"><svg class="logo logo-lugares" viewBox="-18 -20 36 36" aria-hidden="true"><g id="lugares"><circle cx="-13" cy="5.5" r="1.7"/><circle class="aceso" cx="-13" cy="5.5" r="1.7"/><circle cx="-14.8" cy="-4.6" r="1.7"/><circle class="aceso" cx="-14.8" cy="-4.6" r="1.7"/><circle cx="-9.6" cy="-13.5" r="1.7"/><circle class="aceso" cx="-9.6" cy="-13.5" r="1.7"/><circle cx="0" cy="-17" r="1.7"/><circle class="aceso" cx="0" cy="-17" r="1.7"/><circle cx="9.6" cy="-13.5" r="1.7"/><circle class="aceso" cx="9.6" cy="-13.5" r="1.7"/><circle cx="14.8" cy="-4.6" r="1.7"/><circle class="aceso" cx="14.8" cy="-4.6" r="1.7"/><circle cx="13" cy="5.5" r="1.7"/><circle class="aceso" cx="13" cy="5.5" r="1.7"/></g><path class="chama" d="M0-9.2L5.9 1.3H-5.9Z"/><path class="lenha" d="M-9 9.5L9 5.5M-9 5.5L9 9.5"/></svg><span>A Última Fogueira</span></a>
     <nav aria-label="Vistas">
-      <a data-vista="ceu" href="#ceu"><span data-texto="Céu">Céu</span></a>
-      <a data-vista="resumo" href="#resumo"><span data-texto="História">História</span></a>
-      <a data-vista="guia" href="#guia"><span data-texto="Guia">Guia</span></a>
+      <a data-vista="ceu" href="#ceu"><svg class="aba" viewBox="-12 -12 24 24" aria-hidden="true"><g transform="rotate(-25)"><ellipse rx="10.5" ry="3.6"/><circle r="6"/><path fill="none" d="M-10.5 0A10.5 3.6 0 0 0 10.5 0"/></g></svg><span data-texto="Céu">Céu</span></a>
+      <a data-vista="resumo" href="#resumo"><svg class="aba" viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-5L-9-7.5V5.5L0 8L9 5.5V-7.5ZM0-5V8"/></svg><span data-texto="História">História</span></a>
+      <a data-vista="guia" href="#guia"><svg class="aba" viewBox="-12 -12 24 24" aria-hidden="true"><path d="M-9.5-7H9.5V7H-9.5Z"/><circle cx="-4" r="2.6"/><path d="M2-2.5H6M2 2.5H6"/></svg><span data-texto="Guia">Guia</span></a>
       <i class="moldura" aria-hidden="true"></i>
     </nav>
     <p id="progresso"></p>
