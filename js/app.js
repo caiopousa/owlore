@@ -476,14 +476,15 @@ addEventListener('pointerdown', () => document.documentElement.classList.remove(
 function emissor(t) {
   const cv = $('#emissor'), w = cv.clientWidth, h = cv.clientHeight, r = Math.min(devicePixelRatio || 1, 2), c = cv.getContext('2d');
   if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
-  const estreito = w < 1180, tempo = calmo.matches ? 2600 : t;
+  const celular = w < 761, estreito = w < 1180, tempo = calmo.matches ? 2600 : t;
   const fundoDo = mergulho ? suave(passo(0, MERGULHO)) : 0, rumo = mergulho ? suave(passo(0, MERGULHO * .6)) : 0; // quanto já desceu e quanto já centralizou
-  const R = (estreito ? Math.min(w * .27, 300) : Math.min(w * .2, h * .4)) * 30 ** fundoDo;
+  const R = (celular ? Math.min(w * .34, h * .2) : estreito ? Math.min(w * .27, 300) : Math.min(w * .2, h * .4)) * 30 ** fundoDo;
   c.setTransform(r, 0, 0, r, 0, 0);
   c.clearRect(0, 0, w, h);
-  const x0 = estreito ? w : w * .76, y0 = estreito ? h : h / 2, m = mergulho ? ceu.getBoundingClientRect() : null;
+  const x0 = celular ? w / 2 : estreito ? w : w * .76, y0 = celular ? h - R * 1.3 - 24 : estreito ? h : h / 2, // no celular: inteiro, centralizado embaixo do texto
+    m = mergulho ? ceu.getBoundingClientRect() : null;
   c.translate(m ? x0 + (m.left + m.width / 2 - x0) * rumo : x0, m ? y0 + (m.top + m.height / 2 - y0) * rumo : y0);
-  const some = mergulho ? 1 - passo(MERGULHO * .75, MERGULHO) : 1, forca = (estreito ? .35 + .65 * rumo : 1) * some;
+  const some = mergulho ? 1 - passo(MERGULHO * .75, MERGULHO) : 1, forca = (celular ? .7 + .3 * rumo : estreito ? .35 + .65 * rumo : 1) * some;
   const circulo = (raio) => { c.beginPath(); c.arc(0, 0, raio, 0, 7); c.stroke(); };
   const anelCinza = (raio) => { // tracejado com número inteiro de traços: fecha sem emenda e cresce junto no mergulho
     const volta = 2 * Math.PI * raio, traco = volta / Math.round(volta / 30 ** fundoDo / 10);

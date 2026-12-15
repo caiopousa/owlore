@@ -962,3 +962,9 @@ header [data-dica]::after { top: calc(100% + 8px); left: 50%; translate: -50% 0;
 #ajustes .segmento [aria-checked="true"] { background: var(--preto); color: var(--branco); cursor: default; }
 #ajustes .segmento button:focus-visible { outline: 2px solid var(--laranja); outline-offset: -4px; }
 @media (hover: hover) and (pointer: fine) { #ajustes .segmento [aria-checked="false"]:hover { background: var(--realce); } }
+
+/* Abertura no celular: o texto sobe e o emissor aparece inteiro embaixo, centralizado (o desenho vem do app) */
+@media (max-width: 760px) {
+  #abertura { align-items: flex-start; padding-top: var(--e48); padding-bottom: calc(88vw + var(--e16)); }
+  #abertura > :not(#emissor) { position: relative; }
+}
