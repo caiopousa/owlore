@@ -973,7 +973,7 @@ function vigiar() {
   vigia.observe(li);
 }
 function fugir(li) {
-  if (estado.visao !== 'cards' || li.contains(document.activeElement) || li.querySelector('.aberta')) return false;
+  if (li.contains(document.activeElement) || li.querySelector('.aberta')) return false;
   const g = $('#guia').getBoundingClientRect(), longe = (e) => { const r = e.getBoundingClientRect(); return !r.height || r.bottom < g.top || r.top > g.bottom; };
   if (!longe(li)) return false;
   const outros = [...li.parentElement.children].filter((o) => o !== li && longe(o) && !o.contains(document.activeElement));
@@ -1147,7 +1147,7 @@ document.querySelectorAll('[data-ordem]').forEach((b) => { b.onclick = () => { i
 document.querySelectorAll('[data-visao]').forEach((b) => { b.onclick = () => {
   if (estado.visao === b.dataset.visao) return;
   estado.visao = b.dataset.visao; salvar(); atualizar();
-  if (estado.visao === 'lista') $('#grupos .grupo-lugar ul').append(...GUIA.filter((f) => f.tipo === 'lugar' && visivel(f)).map((f) => $(`#grupos a[href="#${f.id}"]`).parentElement)); // a lista é para achar: ordem fixa
+  if (estado.visao === 'lista') $('#grupos .grupo-lugar ul').append(...GUIA.filter((f) => f.tipo === 'lugar' && visivel(f)).map((f) => $(`#grupos a[href="#${f.id}"]`).parentElement)); // a lista abre em ordem; dali em diante, só a lua foge
   if (!teclado()) $('#grupos').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: 'ease' });
 }; });
 // A régua: os riscos crescem perto do cursor, em onda. Arrastar é contínuo; ao soltar, encaixa na era.
