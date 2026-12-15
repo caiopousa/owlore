@@ -483,7 +483,7 @@ const GUIA = [
     frase: 'The source of the signal. It is somewhere out there, and no one could find it.',
     texto: ['No one knew what it was, only that it called. The name was given by those who heard the call and never managed to hear it again.', '{1}It orbits the sun so far out that no instrument could reach it. Finding that point is why [[d5|the cannon]] and [[d7|the machine]] existed.', '{2}Up close, it is not quite a place. It is the point where everything can still be anything, until someone arrives and [[d16|looks]].'],
     em: ['d1', 'd5', 'd9', 'd12', 'd16', 'd18'], com: ['nomai'] },
-  { id: 'o-estranho', tipo: 'lugar', nome: 'The Stranger', original: 'Echoes of the Eye', nivel: 3,
+  { id: 'o-estranho', tipo: 'lugar', nome: 'The Stranger', foto: 'o-estranho.webp', original: 'Echoes of the Eye', nivel: 3,
     frase: 'A ring-shaped world, hidden in plain sight.',
     texto: ['A huge ship, invisible from the outside. The only way to notice it is when it passes in front of the sun and casts a shadow.', 'Inside there is a river that runs all the way around, wooden villages and an old dam. Dark rooms keep slide reels, many of them burned on purpose.'],
     pontos: [[3, 'The dream', 'Whoever sleeps near the green fire, with an artifact in hand, wakes in a copy of the [[d17|world they lost]].'], [3, 'The dam', 'It is giving way. When it breaks, the water takes [[d19|almost everything]].']],

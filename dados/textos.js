@@ -492,7 +492,7 @@ const GUIA = [
     frase: 'A origem do sinal. Fica em algum ponto lá fora, e ninguém conseguia achar.',
     texto: ['Ninguém sabia o que era, só que chamava. O nome foi dado por quem ouviu o chamado e nunca mais conseguiu ouvir de novo.', '{1}Ele orbita o sol tão longe que nenhum instrumento alcançava. Foi para encontrar esse ponto que existiram [[d5|o canhão]] e [[d7|a máquina]].', '{2}De perto, ele não é bem um lugar. É o ponto em que tudo ainda pode ser qualquer coisa, até alguém chegar e [[d16|olhar]].'],
     em: ['d1', 'd5', 'd9', 'd12', 'd16', 'd18'], com: ['nomai'] },
-  { id: 'o-estranho', tipo: 'lugar', nome: 'O Estranho', original: 'The Stranger', nivel: 3,
+  { id: 'o-estranho', tipo: 'lugar', nome: 'O Estranho', foto: 'o-estranho.webp', original: 'The Stranger', nivel: 3,
     frase: 'Um mundo em forma de anel, escondido à vista de todos.',
     texto: ['Uma nave enorme, invisível por fora. O único jeito de notar é quando ela passa na frente do sol e faz sombra.', 'Por dentro há um rio que dá a volta completa, vilas de madeira e uma represa velha. Salas escuras guardam rolos de imagens, muitos queimados de propósito.'],
     pontos: [[3, 'O sonho', 'Quem dorme perto do fogo verde, com uma lanterna na mão, acorda numa cópia do [[d17|mundo que eles perderam]].'], [3, 'A represa', 'Está cedendo. Quando quebra, a água leva [[d19|quase tudo]].']],
