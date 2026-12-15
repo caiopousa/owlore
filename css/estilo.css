@@ -23,7 +23,7 @@
   color-scheme: light;
 }
 /* Modo escuro: o app.js marca o tema (o do aparelho, até a pessoa escolher). --branco é o fundo e --preto é a tinta. */
-:root { --fino: 1; --borda: 1.5px; --contorno: var(--preto); }
+:root { --folga-topo: calc(var(--e24) + env(safe-area-inset-top)); /* gaveta e folhas do celular sobem até aqui, sem grudar no topo */ --fino: 1; --borda: 1.5px; --contorno: var(--preto); }
 [data-tema="escuro"] {
   --fino: .8; --borda: 1.2px; --contorno: #6e6e6e; /* contorno cinza: o branco puro cansava o olho.  ajuste óptico: traço claro no escuro parece mais grosso, então todo desenho afina junto */
   --branco: #141414; --preto: #f2f2f2; --suave: #ababab; --linha: #383838; --discreto: #707070; --claro: #202020; --realce: #3a2114;
@@ -575,7 +575,7 @@ a.para-ficha { text-decoration-style: dotted !important; }
   #ver-nivel { min-width: 44px; padding: 0 var(--e12); }
   #ver-nivel > span { display: none; }
   /* No celular, o nível sobe de baixo, como os artigos */
-  :is(#nivel, #fontes) { position: fixed; inset: auto 0 0; width: 100%; max-height: calc(100dvh - var(--e24) - env(safe-area-inset-top)); /* a folha cresce até quase o topo: o conteúdo cabe sem rolar */ margin: 0; padding: 0 var(--e16) calc(var(--e20) + env(safe-area-inset-bottom)); border-width: 1.5px 0 0; box-shadow: 0 60px 0 var(--branco); overscroll-behavior: contain; opacity: 1; scale: 1; translate: 0 100%; transition: translate 200ms var(--desliza), display 200ms allow-discrete, overlay 200ms allow-discrete; }
+  :is(#nivel, #fontes) { position: fixed; inset: auto 0 0; width: 100%; max-height: calc(100dvh - var(--folga-topo)); margin: 0; padding: 0 var(--e16) calc(var(--e20) + env(safe-area-inset-bottom)); border-width: 1.5px 0 0; box-shadow: 0 60px 0 var(--branco); overscroll-behavior: contain; opacity: 1; scale: 1; translate: 0 100%; transition: translate 200ms var(--desliza), display 200ms allow-discrete, overlay 200ms allow-discrete; }
   :is(#nivel, #fontes)[open] { translate: 0 0; transition-duration: 300ms; }
   @starting-style { :is(#nivel, #fontes)[open] { opacity: 1; scale: 1; translate: 0 100%; } }
   :is(#nivel, #fontes) { scrollbar-gutter: auto; }
@@ -589,7 +589,7 @@ a.para-ficha { text-decoration-style: dotted !important; }
   .estrela i { margin-bottom: -9px; }
   .marca { white-space: nowrap; gap: var(--e8); }
   header { gap: 0 var(--e8); }
-  #artigo { position: fixed; inset: auto 0 0; width: 100%; height: auto; max-height: calc(100dvh - 104px); border: 0; border-top: var(--borda) solid var(--contorno); translate: 0 100%; }
+  #artigo { position: fixed; inset: auto 0 0; width: 100%; height: auto; max-height: calc(100dvh - var(--folga-topo)); border: 0; border-top: var(--borda) solid var(--contorno); translate: 0 100%; }
   @starting-style { #artigo[open] { translate: 0 100%; } }
   .puxador { display: block; position: sticky; top: 0; z-index: 3; height: 28px; background: linear-gradient(var(--preto), var(--preto)) center / 44px 3px no-repeat, var(--mesa); touch-action: none; cursor: grab; }
   .mesa { min-height: 0; padding: var(--e12) var(--e16) 0; gap: var(--e24); }
